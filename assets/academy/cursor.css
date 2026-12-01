@@ -1,0 +1,14 @@
+.rocket-cursor{position:fixed;left:0;top:0;width:38px;height:48px;z-index:10000;pointer-events:none;opacity:0;transform:translate3d(-100px,-100px,0);will-change:transform;filter:drop-shadow(0 5px 8px rgba(39,188,255,.3));transition:filter .2s,opacity .2s}
+.rocket-cursor.visible{opacity:1}
+.rocket-cursor.hot{filter:drop-shadow(0 0 10px rgba(78,231,255,.8)) drop-shadow(0 5px 8px rgba(39,188,255,.35))}
+.rocket-cursor svg{width:100%;height:100%;overflow:visible}
+.rocket-cursor .cursor-flame{transform-origin:50% 0;animation:cursorFlame .22s ease-in-out infinite alternate}
+@keyframes cursorFlame{to{transform:scaleY(1.24) scaleX(.78);opacity:.72}}
+.cursor-spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9998;background:#9df5ff;box-shadow:0 0 10px 3px rgba(69,220,255,.6);animation:sparkFade .58s ease-out forwards}
+@keyframes sparkFade{to{transform:translate(var(--sx),var(--sy)) scale(.1);opacity:0}}
+@media(pointer:fine){body.rocket-mode,body.rocket-mode button,body.rocket-mode input{cursor:none}}
+@media(pointer:coarse){.rocket-cursor{display:none}}
+
+@media(pointer:fine){body.rocket-mode button *,body.rocket-mode [role=button]{cursor:none!important}}
+
+body:has(#planetEnvironment:not([hidden])) > #rocketCursor {visibility:hidden}

@@ -1,0 +1,10 @@
+IMAGE MAPPING — USER UPLOAD ORDER
+01 — Fruits Planet — 01-fruits-planet.jpeg
+02 — Animals Planet — 02-animals-planet.jpeg
+03 — Family & Home Planet — 03-family-home-planet.jpeg
+04 — School Planet — 04-school-planet.jpeg
+05 — Food Planet — 05-food-planet.jpeg
+06 — Profession Planet — 06-profession-planet.jpeg
+07 — Places Planet — 07-places-planet.jpeg
+08 — Time & Days Planet — 09-time-days-planet.jpeg (uploaded image 9)
+09 — Numbers Planet — 08-numbers-planet.jpeg (uploaded image 8)

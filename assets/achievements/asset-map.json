@@ -1,0 +1,734 @@
+{
+  "primaryAchievementCount": 54,
+  "gameBadgeCount": 45,
+  "planetMasterEmblemCount": 9,
+  "galacticMasterIsSeparate": true,
+  "galacticMaster": {
+    "id": "galactic-master",
+    "artworkPath": null,
+    "contentReference": "reference/galactic-master-content-reference.jpeg",
+    "styleReference": "awaiting_original_54_badge_artwork_pack"
+  },
+  "items": [
+    {
+      "id": "fruits:memory",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "fruits:word",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "fruits:letter",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "fruits:sound",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "fruits:guardian",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:memory",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:word",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:letter",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:sound",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:guardian",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:memory",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:word",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:letter",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:sound",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:guardian",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:memory",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:word",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:letter",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:sound",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:guardian",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:memory",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:word",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:letter",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:sound",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:guardian",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:memory",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:word",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:letter",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:sound",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:guardian",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:memory",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:word",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:letter",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:sound",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:guardian",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:memory",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:word",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:letter",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:sound",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:guardian",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:memory",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "memory",
+      "gameName": "Memory Quest",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:word",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "word",
+      "gameName": "Word Explorer",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:letter",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "letter",
+      "gameName": "Letter Forge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:sound",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "sound",
+      "gameName": "Sound Hunter",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:guardian",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "guardian",
+      "gameName": "Planet Guardian Challenge",
+      "tiers": [
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "fruits:planet-master",
+      "planetId": "fruits",
+      "planetName": "Fruits Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "animals:planet-master",
+      "planetId": "animals",
+      "planetName": "Animal Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "family-home:planet-master",
+      "planetId": "family-home",
+      "planetName": "Family & Home Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "school:planet-master",
+      "planetId": "school",
+      "planetName": "School Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "food:planet-master",
+      "planetId": "food",
+      "planetName": "Food Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "professions:planet-master",
+      "planetId": "professions",
+      "planetName": "Profession Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "places:planet-master",
+      "planetId": "places",
+      "planetName": "Places Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "time-days:planet-master",
+      "planetId": "time-days",
+      "planetName": "Time & Days Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    },
+    {
+      "id": "numbers:planet-master",
+      "planetId": "numbers",
+      "planetName": "Numbers Planet",
+      "gameId": "planet-master",
+      "gameName": "Planet Master Emblem",
+      "tiers": [],
+      "artworkPath": null,
+      "assetStatus": "not_found_in_supplied_zip"
+    }
+  ]
+}

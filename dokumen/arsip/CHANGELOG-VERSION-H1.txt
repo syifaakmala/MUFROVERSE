@@ -1,0 +1,4 @@
+MUFROVERSE — VERSION H1
+- Fixed broken planet preview images by embedding all nine supplied JPEG images directly into both HTML entry files.
+- Removed dependency of the Information Panel preview on relative assets/planet-previews paths.
+- No visual redesign, navigation changes, animation changes, or rendering-system changes.

@@ -1,0 +1,8 @@
+VERSION H — CHANGELOG
+1. Removed the Transit Sequence / Cosmic Launch text panel after Continue.
+2. Removed the Identity Verified / Orbital Access Granted / Welcome text panel.
+3. Replaced the Information Panel preview image with the nine user-supplied planet illustrations.
+4. Added BACK TO ORBIT next to ENTER PLANET.
+5. Corrected the displayed numbering for all nine planets without changing their orbital positions.
+6. Preserved the existing ENTER PLANET behavior and all other website elements.
+7. No animation, transition, or rendering-system changes were made.
