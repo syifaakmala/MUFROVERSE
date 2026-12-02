@@ -1,0 +1,182 @@
+/* A restrained moving sky behind the mission interface. */
+.academy {
+  isolation: isolate;
+  background-color: #061020;
+}
+.academy::before,
+.academy::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+}
+.academy::before {
+  inset: -30px;
+  background-image:
+    radial-gradient(1.5px 1.5px at 37px 17px, #b7edfa 60%, transparent),
+    radial-gradient(1px 1px at 173px 83px, #999fc5 70%, transparent),
+    radial-gradient(1.3px 1.3px at 75px 153px, #d3d9f7 70%, transparent),
+    radial-gradient(1px 1px at 48px 94px, #6bc8d4 65%, transparent);
+  background-size: 251px 211px, 359px 243px, 317px 279px, 183px 347px;
+  opacity: .43;
+  animation: mv-sidereal-drift 19s ease-in-out infinite alternate;
+}
+.academy::after {
+  top: 20vh;
+  left: 60%;
+  width: clamp(40px, 8vw, 112px);
+  height: 1px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #6aa3bb98 65%, #d5edff);
+  opacity: 0;
+  animation: mv-meteor 18s linear 3s infinite;
+}
+@keyframes mv-sidereal-drift {
+  0% { transform: translate(-5px, 4px); opacity: .28; }
+  44% { opacity: .58; }
+  75% { opacity: .33; }
+  100% { transform: translate(17px, -16px); opacity: .5; }
+}
+@keyframes mv-meteor {
+  0%, 91.8%, 100% { opacity: 0; }
+  92% { transform: translate(-13vw, -9vh) rotate(26deg); opacity: 0; }
+  92.6% { opacity: .8; }
+  95.4% { opacity: 0; transform: translate(15vw, 6vh) rotate(26deg); }
+}
+
+.academy button:not(.word-cell, .flying-object) {
+  transition: border-color .15s, color .15s, background-color .15s,
+              box-shadow .15s, translate .14s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .academy :is(.map-return,.primary,.secondary,.listen,.round-card):hover:not(:disabled),
+  .modal#modal .action:hover:not(:disabled) {
+    border-color: #7acbd8;
+    box-shadow: 0 0 0 1px #5aceda39, 0 3px 17px #25bdcd30;
+    translate: 0 -2px;
+  }
+  .academy :is(.forge-tile,.mq-card,.sound-choice):hover:not(:disabled) {
+    box-shadow: 0 0 0 1px #86d4e3a0, 0 2px 12px #15bdca20;
+  }
+}
+.academy button:active:not(:disabled,.flying-object,.word-cell),
+.modal#modal .action:active:not(:disabled) {
+  translate: 0 1px;
+  box-shadow: inset 0 1px 5px #03142188, 0 0 0 1px #8ee9ef80;
+}
+
+.academy .word-cell.picked {
+  background-color: #a5f0f1;
+  color: #092c38;
+  border-color: #d5fffa;
+  box-shadow: inset 0 0 0 1px #87faff, 0 0 7px #4cd2d94a;
+}
+.academy .word-cell.trace-right,
+.academy .sound-choice.correct,
+.academy .sound-option .secondary.correct,
+.academy .forge-answer.fx-correct,
+.academy .mq-card.matched .mq-front {
+  border-color: #90f7e8;
+  box-shadow: 0 0 0 2px #79e5dc, 0 0 16px #42d6cf40;
+  animation: mv-answer-glint .44s ease-out both;
+}
+.academy .sound-choice.correct,
+.academy .sound-option .secondary.correct {
+  opacity: 1;
+  outline: 2px solid #a1f8eb !important;
+}
+.academy .word-cell.trace-wrong,
+.academy :is(.sound-choice, .sound-option .secondary).wrong,
+.academy .forge-answer.fx-wrong,
+.academy .mq-card.fx-wrong .mq-front {
+  outline: 2px solid #e992a3;
+  box-shadow: 0 0 12px #ec738133;
+  animation: mv-answer-shake .28s ease-out;
+}
+.academy .word-cell.trace-wrong {
+  background: #4c283b;
+  color: #fff0f0;
+  border-color: #f4a1ad;
+}
+.academy .forge-answer.fx-snap { animation: mv-letter-snap .18s ease-out; }
+.academy .mq-card.matched .mq-front::after,
+.academy .word-cell.trace-right::after,
+.academy .sound-choice.correct::after {
+  content: "";
+  position: absolute;
+  top: 11%;
+  right: 12%;
+  width: min(12%, 12px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: #bafff2;
+  clip-path: polygon(50% 0, 59% 39%, 100% 50%, 59% 61%, 50% 100%, 40% 61%, 0 50%, 40% 39%);
+  animation: mv-sparkle .5s ease-out both;
+}
+.academy :is(.word-cell,.sound-choice) { position: relative; }
+.academy .catch-field.fx-capture,
+.academy[data-program=guardian] .round-info.fx-correct {
+  outline: 2px solid #86e7d4;
+  animation: mv-answer-glint .45s ease-out;
+}
+.academy .catch-field.fx-miss,
+.academy[data-program=guardian] .round-info.fx-wrong {
+  outline: 2px solid #dc879a;
+  animation: mv-frame-impact .38s ease-out;
+}
+.academy .catch-particles {
+  position: absolute;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 8%,#aaffef 2px,transparent 3px),
+    radial-gradient(circle at 86% 25%,#64d5ee 2px,transparent 3px),
+    radial-gradient(circle at 90% 72%,#aaffef 1px,transparent 3px),
+    radial-gradient(circle at 48% 91%,#67d7e9 2px,transparent 3px),
+    radial-gradient(circle at 11% 63%,#c9f9ff 2px,transparent 3px),
+    radial-gradient(circle at 18% 26%,#a9e2f6 2px,transparent 3px);
+  animation: mv-capture .42s ease-out both;
+}
+@keyframes mv-letter-snap {
+  0% { scale: .975; }
+  70% { scale: 1.012; }
+  100% { scale: 1; }
+}
+@keyframes mv-answer-glint {
+  0% { box-shadow: 0 0 0 2px #aff9ec, 0 0 22px #68dddc77; }
+  100% { box-shadow: 0 0 0 1px #71c9bf, 0 0 9px #65dede2f; }
+}
+@keyframes mv-answer-shake {
+  15%, 60% { translate: -2px 0; }
+  36%, 78% { translate: 2px 0; }
+  0%, 100% { translate: 0 0; }
+}
+@keyframes mv-frame-impact {
+  0% { box-shadow: inset 0 0 26px #ea78855a; }
+  100% { box-shadow: inset 0 0 2px #ea788500; }
+}
+@keyframes mv-sparkle {
+  0% { opacity: .1; scale: .45; }
+  35% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: .72; }
+}
+@keyframes mv-capture {
+  from { opacity: 1; transform: scale(.5); }
+  to { opacity: 0; transform: scale(2.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy::before, .academy::after,
+  .academy *, .academy *::before, .academy *::after {
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+  .academy::after,.academy .catch-particles,
+  .academy .mq-card.matched .mq-front::after,
+  .academy .word-cell.trace-right::after,
+  .academy .sound-choice.correct::after { display: none; }
+  .academy button:hover:not(:disabled), .modal#modal .action:hover:not(:disabled) { translate: none; }
+}

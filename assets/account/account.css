@@ -1,0 +1,15 @@
+.mufro-account{position:relative;margin-top:9px;color:#bdcfe2;font-size:12px;line-height:1.45}
+.mufro-account summary{color:#9ce5f4;cursor:pointer;padding:5px 0}
+.mufro-account p{margin:4px 0 6px}
+.mufro-account .account-fields{display:grid;gap:5px}
+.mufro-account input{font:inherit;color:#ecf6ff;background:#071525;border:1px solid #45647a;padding:8px;border-radius:7px;width:100%;box-sizing:border-box}
+.mufro-account button{font:inherit;font-weight:600;background:#153347;border:1px solid #457a86;color:#d5f5ff;border-radius:7px;padding:6px 10px;cursor:pointer}
+.mufro-account button:focus-visible,.mufro-account input:focus-visible,.mufro-account summary:focus-visible{outline:2px solid #7fe6ff;outline-offset:2px}
+.mufro-account button[disabled]{opacity:.55}
+.mufro-account .account-actions{display:flex;gap:5px;flex-wrap:wrap}
+.mufro-account [hidden]{display:none!important}
+.passport-wrap:has(.mufro-account){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media(max-width:720px){.passport-wrap:has(.mufro-account){max-height:none;overflow:visible}}
+
+.mufro-account h3{margin:0 0 6px;color:#9ce5f4;font-size:14px}
+.mufro-account .account-actions{margin:8px 0}

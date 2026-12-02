@@ -1,171 +1,295 @@
-/* MUFROVERSE activity mechanics. Each function reports mistakes only when a submitted answer is wrong. */
+/* All activities use the active planet's CSV records. */
 window.MufroChallenges = (() => {
+  let random = Math.random;
+  function seeded(seed, task) {
+    const previous = random;
+    let state = seed >>> 0;
+    random = () => { state = (Math.imul(state,1664525)+1013904223) >>> 0; return state/4294967296; };
+    try { return task(); } finally { random = previous; }
+  }
   function shuffle(list) {
     const result = [...list];
     for (let i=result.length-1;i>0;i--) {
-      const j=Math.floor(Math.random()*(i+1));
+      const j=Math.floor(random()*(i+1));
       [result[i],result[j]]=[result[j],result[i]];
     }
     return result;
   }
-  function segments(text) { return text.normalize('NFC').match(/\P{M}\p{M}*/gu) || []; }
-  function base(text) { return text.normalize('NFC').replace(/\p{M}/gu,''); }
-  function scoreForMistakes(mistakes) { return [100,80,60,40][Math.min(3,Math.max(0,Number(mistakes)||0))]; }
+  function segments(text) {
+    return text.normalize('NFC').match(/\P{M}\p{M}*/gu) || [];
+  }
+  const base = text => text.normalize('NFC').replace(/\p{M}/gu,'');
   const similar=['بتثنيى','جحخ','دذ','رز','سش','صض','طظ','عغ','فق','هة','اأإآ','ؤو','كک'];
-
-  function memory(c, words, finish) {
+  function memory(c, words, finish, onPair) {
+    c.prime(words);
     const deck=shuffle(words.flatMap(w=>[{w,side:'image'},{w,side:'word'}]));
     const grid=c.el('div','mq-board');c.body.append(grid);
-    const pairMistakes=new Map(words.map(w=>[w.id,0]));
-    let first=null,locked=false,pairs=0;
+    let first=null,locked=false;
+    const matched = c.draft.matched || [];
+    let pairs=matched.length;
     for (const card of deck) {
       const b=c.button('','mq-card',()=>flip(card));card.b=b;
       b.setAttribute('aria-label','Buka kartu '+(grid.children.length+1));
-      const back=c.el('span','mq-back'),logo=c.el('img');logo.src=c.root+'assets/identity/96278770b2bc.webp';logo.alt='MUFROVERSE';back.append(logo);
+      const back=c.el('span','mq-back'), logo=c.el('img');logo.src=c.root+'assets/identity/96278770b2bc.webp';logo.alt='MUFROVERSE';back.append(logo);
       const front=c.el('span','mq-front');front.append(card.side==='image'?c.image(card.w):c.ar(card.w.ar));
       b.append(back,front);grid.append(b);
+      if(matched.includes(card.w.id)){b.disabled=true;b.classList.add('flipped','matched');}
     }
     function flip(card){
-      if(locked||card===first||card.b.disabled)return;
+      if(locked||card.b.disabled)return;
+      // Tapping the currently inspected card closes it without creating a match attempt.
+      if(card===first){
+        card.b.classList.remove('flipped');
+        card.b.setAttribute('aria-label','Buka kartu '+(deck.indexOf(card)+1));
+        first=null;
+        return;
+      }
       card.b.classList.add('flipped');card.b.setAttribute('aria-label',card.side==='image'?card.w.idn:card.w.ar);
       if(!first){first=card;return;}
       const other=first;first=null;
       if(other.w.id===card.w.id && other.side!==card.side){
         for(const item of [other,card]){item.b.disabled=true;item.b.classList.add('matched');}
-        pairs++;c.feedback(pairs+' / '+words.length+' pasangan');
-        const playback=c.speak(card.w);
-        if(pairs===words.length)Promise.resolve(playback).then(()=>c.later(()=>finish(words.map(w=>scoreForMistakes(pairMistakes.get(w.id)||0)),pairMistakes),180));
+        pairs++;matched.push(card.w.id);c.draft.matched=matched;if(onPair)onPair(card.w);else c.persist();c.feedback(pairs+' / '+words.length+' pasangan');locked=true;
+        Promise.resolve(c.correct(card.w)).then(()=>c.later(()=>{if(pairs===words.length)finish();else locked=false;},100));
       }else{
-        // One two-card mismatch is one mistake, attributed to the first selected pair only.
-        pairMistakes.set(other.w.id,(pairMistakes.get(other.w.id)||0)+1);
-        locked=true;c.feedback('Belum berpasangan. Coba lagi.');
-        c.later(()=>{for(const item of [other,card]){item.b.classList.remove('flipped');item.b.setAttribute('aria-label','Buka kartu '+(deck.indexOf(item)+1));}locked=false;},850);
+        locked=true;for(const item of [other,card])item.b.classList.add('fx-wrong');c.mistake();c.effect('wrong');c.feedback('Belum berpasangan. Coba lagi.');
+        c.later(()=>{for(const item of [other,card]){item.b.classList.remove('flipped','fx-wrong');item.b.setAttribute('aria-label','Buka kartu '+(deck.indexOf(item)+1));}locked=false;},850);
       }
     }
+    if(pairs===words.length)c.later(finish,0);
   }
 
-  function explorer(c,w,level,finish) {
-    const parts=w.ar.trim().split(/\s+/u);
-    const shell=c.el('div','task-split');shell.append(c.clue(w));const pane=c.el('div','work-panel');shell.append(pane);c.body.append(shell);
-    let part=0,mistakes=0;
-    function build(){
+  function explorer(c, w, level, finish) {
+    c.prime([w]);
+    // Keep every word in the vocabulary expression in one continuous answer path.
+    // Spaces are word boundaries, not selectable grid cells.
+    const letters = Array.from(base(w.ar.trim().normalize('NFKC')).replace(/[\sـ\u200c\u200d]/gu,''));
+    const shell = c.el('div','task-split');
+    const pane = c.el('div','work-panel explorer-panel');
+    shell.append(c.clue(w), pane);
+    c.body.append(shell);
+    const seed = Math.floor(random() * 0xffffffff);
+    function build() {
       pane.replaceChildren();
-      const letters=segments(parts[part]),n=Math.max(5,letters.length+1);
-      const directions=level===1?[[1,0],[0,1]]:[[1,0],[0,1],[1,1],[-1,1]];
-      const dir=shuffle(directions)[0];
-      const randomStart=d=>d===0?Math.floor(Math.random()*n):d>0?Math.floor(Math.random()*(n-letters.length+1)):letters.length-1+Math.floor(Math.random()*(n-letters.length+1));
-      const sx=randomStart(dir[0]),sy=randomStart(dir[1]);
-      const idx=(x,y)=>y*n+x,path=letters.map((_,i)=>idx(sx+dir[0]*i,sy+dir[1]*i));
-      const alphabet=shuffle([...new Set(c.words.flatMap(word=>segments(word.ar.replace(/\s/g,''))))]);
-      const cells=Array.from({length:n*n},()=>alphabet[Math.floor(Math.random()*alphabet.length)]);
-      path.forEach((cellIndex,i)=>{cells[cellIndex]=letters[i];});
-      const help=c.el('p','task-hint','Mulai dari huruf pertama, lalu geser berurutan sampai huruf terakhir.'+(parts.length>1?' Bagian '+(part+1)+' dari '+parts.length+'.':''));
-      const board=c.el('div','word-grid');board.dir='rtl';board.style.setProperty('--n',n);board.style.touchAction='none';
-      let activePointer=null,selected=[],done=false;
-      const preview=c.ar('');preview.classList.add('word-selection');preview.setAttribute('aria-live','polite');
-      function cellFromPoint(x,y){const hit=document.elementFromPoint(x,y)?.closest('[data-cell]');return hit&&board.contains(hit)?Number(hit.dataset.cell):null;}
-      function mark(){
-        [...board.children].forEach((node,i)=>node.classList.toggle('picked',selected.includes(i)));
-        preview.textContent=selected.map(i=>cells[i]).join('');
-      }
-      function clearSelection(){selected=[];mark();}
-      function begin(event){
-        if(done||activePointer!==null)return;
-        const cell=event.target.closest('[data-cell]');if(!cell||!board.contains(cell))return;
-        event.preventDefault();activePointer=event.pointerId;selected=[Number(cell.dataset.cell)];
-        try{board.setPointerCapture(event.pointerId);}catch{}
-        mark();
-      }
-      function move(event){
-        if(done||activePointer!==event.pointerId)return;
-        event.preventDefault();
-        const next=cellFromPoint(event.clientX,event.clientY);
-        if(next===null||selected.includes(next))return;
-        const previous=selected[selected.length-1];
-        const dx=(next%n)-(previous%n),dy=Math.floor(next/n)-Math.floor(previous/n);
-        const validStep=(Math.abs(dx)<=1&&Math.abs(dy)<=1&&(dx!==0||dy!==0))&&(level===2||dx===0||dy===0);
-        if(validStep){selected.push(next);mark();}
-      }
-      function release(event){
-        if(activePointer!==event.pointerId)return;
-        event.preventDefault();
-        const finalCell=cellFromPoint(event.clientX,event.clientY);
-        if(finalCell!==null&&!selected.includes(finalCell)&&selected.length){
-          const previous=selected[selected.length-1],dx=(finalCell%n)-(previous%n),dy=Math.floor(finalCell/n)-Math.floor(previous/n);
-          if(Math.abs(dx)<=1&&Math.abs(dy)<=1&&(dx!==0||dy!==0)&&(level===2||dx===0||dy===0))selected.push(finalCell);
-        }
-        activePointer=null;mark();
-        const correct=selected.length===path.length&&selected.every((cellIndex,i)=>cellIndex===path[i]);
-        if(!correct){mistakes++;c.feedback('Urutan belum tepat. Coba lagi.');clearSelection();return;}
-        done=true;c.feedback('Urutan huruf tepat.');
-        c.later(()=>{if(++part<parts.length)build();else Promise.resolve(c.speak(w)).then(()=>c.later(()=>finish(mistakes),120));},420);
-      }
-      board.addEventListener('pointerdown',begin);
-      board.addEventListener('pointermove',move);
-      board.addEventListener('pointerup',release);
-      board.addEventListener('pointercancel',event=>{if(activePointer===event.pointerId){activePointer=null;clearSelection();}});
-      cells.forEach((letter,i)=>{
-        const cell=c.button('','word-cell',()=>{});cell.dataset.cell=i;cell.append(c.ar(letter));board.append(cell);
+      // Preserve the existing grid dimensions for ordinary single words. Long
+      // words and multi-word expressions use one adaptive, scrollable grid.
+      const n = Math.max(5, letters.length + 1);
+      const adaptive = letters.length > 8 || /\s/u.test(w.ar.trim());
+      const {cells, path} = seeded(seed, () => {
+        const [dx,dy] = shuffle(level === 1 ? [[1,0],[0,1],[0,-1]] : [[1,0],[0,1],[0,-1],[1,1],[1,-1]])[0];
+        const start = (d) => d === 0 ? Math.floor(random()*n) : (d < 0 ? letters.length-1 : 0) + Math.floor(random()*(n-letters.length+1));
+        const x=start(dx),y=start(dy);
+        const path=letters.map((_,i)=>(y+dy*i)*n+x+dx*i);
+        const alphabet=[...new Set(base(c.words.map(item=>item.ar).join('').normalize('NFKC')).replace(/[\sـ\u200c\u200d]/gu,''))];
+        const cells=Array.from({length:n*n},()=>alphabet[Math.floor(random()*alphabet.length)]);
+        path.forEach((k,i)=>cells[k]=letters[i]);
+        return {cells,path};
       });
-      pane.append(help,board,preview);
+      const help=c.el('p','task-hint','Telusuri seluruh kosakata secara berurutan dalam satu jalur, lalu lepaskan.');
+      const board=c.el('div','word-grid'); board.dir='rtl'; board.style.setProperty('--n',n);
+      const gridScroll=adaptive?c.el('div','word-grid-scroll'):null;
+      if(gridScroll){gridScroll.dir='ltr';gridScroll.append(board);board.dataset.adaptive='true';}
+      const preview=c.ar('');preview.classList.add('word-selection');preview.setAttribute('aria-live','polite');
+      const cancel=c.button('Batalkan jalur','secondary trace-cancel',clear);
+      const nodes=[];let trace=[],invalid=false,busy=false,pointer=null,keyboard=false;
+      let pointerStart=null,pointerOrigin=null,pointerGestureOrigin=null,pointerDirection=null;
+      function clear(){
+        if(busy)return;
+        for(const i of trace)nodes[i].classList.remove('picked','trace-wrong','trace-right','trace-linked');
+        trace=[];invalid=false;keyboard=false;pointer=null;pointerStart=null;pointerOrigin=null;pointerGestureOrigin=null;pointerDirection=null;preview.textContent='';
+
+      }
+      function extend(k){
+        if(busy||invalid||k==null||trace.at(-1)===k)return;
+        const last=trace.at(-1);
+        if(last!==undefined){
+          const dx=k%n-last%n,dy=Math.floor(k/n)-Math.floor(last/n);
+          if(Math.abs(dx)>1||Math.abs(dy)>1||(!dx&&!dy)||(dx&&dy&&level===1)||trace.includes(k)||(trace.length>1&&k-last!==last-trace.at(-2))){
+            invalid=true;return;
+          }
+        }
+        if(last!==undefined){
+          const dx=last%n-k%n,dy=Math.floor(k/n)-Math.floor(last/n);
+          nodes[last].style.setProperty('--trace-angle',Math.atan2(dy,dx)+'rad');
+          nodes[last].style.setProperty('--trace-length',dx&&dy?'149%':'108%');
+          nodes[last].classList.add('trace-linked');
+        }
+        trace.push(k);nodes[k].classList.add('picked');preview.textContent=trace.map(i=>cells[i]).join('');
+      }
+      function submit(){
+        if(!trace.length||busy)return;
+        pointer=null;pointerStart=null;pointerOrigin=null;pointerGestureOrigin=null;pointerDirection=null;keyboard=false;busy=true;
+        const right=!invalid && trace.length===path.length && trace.every((k,i)=>cells[k]===letters[i]);
+        trace.forEach(i=>nodes[i].classList.add(right?'trace-right':'trace-wrong'));
+        if(!right){
+          c.mistake();c.effect('wrong');c.feedback('Jalur belum tepat. Coba telusuri lagi.');
+          c.later(()=>{busy=false;clear();},360);return;
+        }
+        c.feedback('Kata ditemukan!');
+        Promise.resolve(c.correct(w)).then(()=>c.later(finish,120));
+      }
+      function hit(x,y){
+        const tile=document.elementFromPoint(x,y)?.closest('[data-cell]');
+        return tile?.parentNode===board ? Number(tile.dataset.cell) : null;
+      }
+      let pitchX=1,pitchY=1,boardRect=null,scrollRect=null,maxScroll=0;
+      function inferPointerDirection(e){
+        if(pointerStart===null||!pointerGestureOrigin)return null;
+        const deltaX=e.clientX-pointerGestureOrigin.x,deltaY=e.clientY-pointerGestureOrigin.y;
+        const gx=deltaX/pitchX,gy=deltaY/pitchY;
+        const ax=Math.abs(gx),ay=Math.abs(gy),small=Math.min(ax,ay),large=Math.max(ax,ay);
+        if(large<0.65)return null;
+        // Decide from the drag vector, not the first incidental cell hit. A
+        // diagonal pointer often crosses a grid gap or corner before its next
+        // diagonal tile; the old first-hit lock could mistake that for an axis.
+        if(level>1&&small>=0.35&&large/small<=2.414){
+          return {dx:deltaX>0?-1:1,dy:deltaY>0?1:-1,diagonal:true,pitchX,pitchY};
+        }
+        if(ax>=0.75&&(ay<0.30||ax/Math.max(ay,0.001)>2.414)){
+          return {dx:deltaX>0?-1:1,dy:0,diagonal:false,pitchX,pitchY};
+        }
+        if(ay>=0.75&&(ax<0.30||ay/Math.max(ax,0.001)>2.414)){
+          return {dx:0,dy:deltaY>0?1:-1,diagonal:false,pitchX,pitchY};
+        }
+        // Level one remains horizontal/vertical only; choose the dominant axis.
+        if(level===1){
+          return ax>=ay
+            ? {dx:deltaX>0?-1:1,dy:0,diagonal:false,pitchX,pitchY}
+            : {dx:0,dy:deltaY>0?1:-1,diagonal:false,pitchX,pitchY};
+        }
+        return null;
+      }
+      function autoScroll(e){
+        if(!gridScroll||!pointerOrigin)return;
+        const rect=scrollRect,edge=Math.min(36,Math.max(20,rect.width*.12));
+        let delta=0;
+        if(e.clientX<rect.left+edge)delta=-Math.ceil((rect.left+edge-e.clientX)/4);
+        else if(e.clientX>rect.right-edge)delta=Math.ceil((e.clientX-(rect.right-edge))/4);
+        if(!delta)return;
+        const before=gridScroll.scrollLeft;
+        gridScroll.scrollLeft=Math.max(0,Math.min(maxScroll,before+delta));
+        const scrolled=gridScroll.scrollLeft-before;pointerOrigin.x-=scrolled;boardRect.left-=scrolled;boardRect.right-=scrolled;
+      }
+      function visit(e){
+        if(pointerStart===null||!pointerOrigin)return;
+        if(!pointerDirection)pointerDirection=inferPointerDirection(e);
+        if(!pointerDirection)return;
+        if(pointerDirection.dx!==0)autoScroll(e);
+        const rect=boardRect;
+        if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom){invalid=true;return;}
+        const deltaX=Math.abs((e.clientX-pointerOrigin.x)/pointerDirection.pitchX);
+        const deltaY=Math.abs((e.clientY-pointerOrigin.y)/pointerDirection.pitchY);
+        const steps=pointerDirection.diagonal
+          ? Math.min(Math.floor(deltaX+0.5),Math.floor(deltaY+0.5))
+          : pointerDirection.dx!==0 ? Math.floor(deltaX+0.5) : Math.floor(deltaY+0.5);
+        const startCol=pointerStart%n,startRow=Math.floor(pointerStart/n);
+        for(let i=trace.length;i<=steps;i++){
+          const col=startCol+pointerDirection.dx*i,row=startRow+pointerDirection.dy*i;
+          if(col<0||col>=n||row<0||row>=n){invalid=true;break;}
+          extend(row*n+col);
+          if(invalid)break;
+        }
+      }
+      cells.forEach((letter,i)=>{
+        const b=document.createElement('button');b.type='button';b.className='word-cell';b.dataset.cell=i;
+        b.append(c.ar(letter));b.setAttribute('aria-label',letter+' · '+(Math.floor(i/n)+1)+', '+(i%n+1));
+        b.tabIndex=i===0?0:-1;nodes.push(b);board.append(b);
+      });
+      board.addEventListener('pointerdown',e=>{
+        if(busy||pointer!==null||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0))return;
+        const k=hit(e.clientX,e.clientY);if(k===null)return;
+        e.preventDefault();clear();pointer=e.pointerId;pointerStart=k;
+        const r=nodes[k].getBoundingClientRect();pointerOrigin={x:r.left+r.width/2,y:r.top+r.height/2};pointerGestureOrigin={...pointerOrigin};
+        const style=getComputedStyle(board),bounds=board.getBoundingClientRect();
+        pitchX=Math.max(1,r.width+(parseFloat(style.columnGap)||0));pitchY=Math.max(1,r.height+(parseFloat(style.rowGap)||0));
+        boardRect={left:bounds.left,right:bounds.right,top:bounds.top,bottom:bounds.bottom};
+        if(gridScroll){scrollRect=gridScroll.getBoundingClientRect();maxScroll=gridScroll.scrollWidth-gridScroll.clientWidth;}
+        extend(k);
+        try{board.setPointerCapture(e.pointerId);}catch{}
+      });
+      board.addEventListener('pointermove',e=>{if(pointer===e.pointerId)visit(e);});
+      board.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;visit(e);if(hit(e.clientX,e.clientY)===null){clear();return;}submit();});
+      for(const name of ['pointercancel','lostpointercapture'])board.addEventListener(name,e=>{if(pointer===e.pointerId)clear();});
+      board.addEventListener('keydown',e=>{
+        if(busy||pointer!==null)return;
+        const k=Number(e.target.dataset.cell);if(!Number.isInteger(k))return;
+        if(e.key==='Escape'){e.preventDefault();clear();return;}
+        if(e.key===' '||e.key==='Enter'){e.preventDefault();if(keyboard)submit();else{clear();keyboard=true;extend(k);}return;}
+        const dirs={ArrowRight:[-1,0],ArrowLeft:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1],Home:[1,-1],End:[1,1],PageUp:[-1,-1],PageDown:[-1,1]};
+        if(!dirs[e.key])return;e.preventDefault();const [dx,dy]=dirs[e.key],x=k%n+dx,y=Math.floor(k/n)+dy;
+        if(x>=0&&x<n&&y>=0&&y<n){const next=y*n+x;nodes[k].tabIndex=-1;nodes[next].tabIndex=0;nodes[next].focus();if(keyboard)extend(next);}
+      });
+      pane.append(help,gridScroll||board,preview,cancel);
+      if(gridScroll)c.later(()=>{
+        const viewport=gridScroll.getBoundingClientRect(),start=nodes[path[0]].getBoundingClientRect();
+        const desired=gridScroll.scrollLeft+(start.left+start.width/2-viewport.left-viewport.width/2);
+        gridScroll.scrollLeft=Math.max(0,Math.min(gridScroll.scrollWidth-gridScroll.clientWidth,desired));
+      },0);
     }
     build();
   }
 
   function forge(c,w,level,finish){
+    c.prime([w]);
     const shell=c.el('div','task-split');shell.append(c.clue(w,false));const pane=c.el('div','work-panel');shell.append(pane);c.body.append(shell);
-    const all=segments(w.ar),letters=all.filter(x=>x.trim()),requiredBase=letters.map(base);
-    let mistakes=0,extras=[];
+    const all=segments(w.ar),letters=all.filter(x=>x.trim());
+    const required=letters.map(base);
+    let extras=[];
     if(level===2){
-      const requiredSet=new Set(requiredBase);
-      const related=similar.filter(group=>[...requiredSet].some(letter=>group.includes(letter)))
-        .flatMap(group=>[...group]).map(base).filter(letter=>letter&&!requiredSet.has(letter));
+      const viable=new Set(Array.from('ابتثجحخدذرزسشصضطظعغفقكلمنهويىئةأإآ'));
+      const related=similar.filter(g=>required.some(x=>g.includes(x))).flatMap(g=>[...g]).filter(x=>viable.has(x)&&!required.includes(x));
       extras=shuffle([...new Set(related)]).slice(0,Math.min(3,Math.max(1,Math.floor(letters.length/3))));
     }
-    const choices=shuffle([...letters,...extras]),selected=[];let completed=false;
+    const choices=shuffle([...letters,...extras]);let selected=[...(c.draft.selected||[])],completed=false;
     const display=c.ar('');display.classList.add('forge-answer');display.setAttribute('aria-label','Susunan jawaban');
     const tray=c.el('div','tile-tray');tray.dir='rtl';const controls=c.el('div','task-actions');
-    const undo=c.button('Hapus huruf','secondary',()=>{if(!completed){selected.pop();refresh();}});
+    const undo=c.button('Hapus huruf','secondary',()=>{if(!completed){selected.pop();c.draft.selected=selected;c.persist();refresh();}});
     const check=c.button('Periksa','primary',()=>{
       if(completed)return;
       if(selected.map(i=>choices[i]).join('').normalize('NFC')===letters.join('').normalize('NFC')){
-        completed=true;display.textContent=w.ar;tray.querySelectorAll('button').forEach(b=>b.disabled=true);check.disabled=true;undo.disabled=true;c.feedback('Susunan tepat.');Promise.resolve(c.speak(w)).then(()=>c.later(()=>finish(mistakes),150));
-      }else{mistakes++;c.feedback('Susunannya belum tepat. Hapus huruf untuk memperbaiki.');}
+        completed=true;display.classList.remove('fx-snap','fx-wrong');display.classList.add('fx-correct');display.textContent=w.ar;tray.querySelectorAll('button').forEach(b=>b.disabled=true);check.disabled=true;undo.disabled=true;c.feedback('Susunan tepat.');Promise.resolve(c.correct(w)).then(()=>c.later(finish,150));
+      }else{display.classList.remove('fx-snap');display.classList.add('fx-wrong');c.mistake();c.effect('wrong');c.feedback('Susunannya belum tepat. Hapus huruf untuk memperbaiki.');}
     });
     function refresh(){
       let p=0;display.textContent=all.map(x=>x.trim()?(p<selected.length?choices[selected[p++]]:'ـ '):x).join('');
       [...tray.children].forEach((b,i)=>b.disabled=selected.includes(i)||selected.length>=letters.length);
       undo.disabled=!selected.length;check.disabled=selected.length!==letters.length;
     }
-    choices.forEach((letter,i)=>{const b=c.button('','forge-tile',()=>{selected.push(i);refresh();});b.append(c.ar(letter));tray.append(b);});
+    choices.forEach((letter,i)=>{const b=c.button('','forge-tile',()=>{selected.push(i);display.classList.remove('fx-snap','fx-wrong');void display.offsetWidth;display.classList.add('fx-snap');c.draft.selected=selected;c.persist();refresh();});b.append(c.ar(letter));tray.append(b);});
     controls.append(undo,check);pane.append(c.el('p','task-hint','Pilih huruf sesuai urutan kata dari kanan.'),display,tray,controls);refresh();
   }
 
   function sound(c,w,session,group,finish){
     const options=shuffle([w,...shuffle(group.filter(x=>x.id!==w.id)).slice(0,2)]);
     for(const alt of shuffle(c.words)){if(options.length>=3)break;if(!options.some(x=>x.id===alt.id))options.push(alt);}
-    const alternatives=shuffle(options);let locked=false,mistakes=0;const wrongAnswers=new Set();
+    const alternatives=shuffle(options);c.prime(alternatives);let locked=false;
     const shell=c.el('div','sound-board');c.body.append(shell);
     const prompt=c.el('div','sound-prompt');
     if(session===3){prompt.append(c.image(w,true));}else{const listen=c.button('Dengarkan lagi','listen hero-audio',()=>c.speak(w));listen.prepend(c.speaker());prompt.append(listen);c.speak(w);}
     shell.append(prompt);
     const grid=c.el('div','sound-options');shell.append(grid);
-    function answer(button,item){
-      if(locked||button.disabled)return;
-      if(item.id!==w.id){
-        if(!wrongAnswers.has(item.id)){wrongAnswers.add(item.id);mistakes++;}
-        button.classList.add('wrong');button.disabled=true;c.feedback('Belum cocok. Dengarkan kembali.');return;
-      }
-      locked=true;button.classList.add('correct');c.feedback('Tepat.');Promise.resolve(c.speak(w)).then(()=>c.later(()=>finish(mistakes),150));
+    function answer(b,item){
+      if(locked)return;
+      if(item.id!==w.id){c.mistake();c.effect('wrong');b.classList.add('wrong');c.feedback('Belum cocok. Dengarkan kembali.');return;}
+      locked=true;shell.querySelectorAll('button').forEach(button=>button.disabled=true);b.classList.add('correct');c.feedback('Tepat.');Promise.resolve(c.correct(w)).then(()=>c.later(finish,150));
     }
     alternatives.forEach((item,i)=>{
       if(session===3){
         const option=c.el('div','sound-option');const listen=c.button('Audio '+(i+1),'listen',()=>c.speak(item));listen.prepend(c.speaker());
         const pick=c.button('Pilih '+(i+1),'secondary',()=>answer(pick,item));option.append(listen,pick);grid.append(option);
       }else{
-        const pick=c.button('','sound-choice',()=>answer(pick,item));pick.append(session===1?c.image(item,true):c.ar(item.ar));grid.append(pick);
+        const pick=c.button('','sound-choice',()=>answer(pick,item));
+        if(session===1){
+          pick.append(c.image(item,true));
+        }else{
+          pick.classList.add('sound-choice-with-meaning');
+          const arabic=c.ar(item.ar),meaning=c.el('span','sound-meaning',item.idn);
+          meaning.lang='id';meaning.dir='ltr';
+          pick.append(arabic,meaning);
+        }
+        grid.append(pick);
       }
     });
   }
-  return {shuffle,segments,base,scoreForMistakes,memory,explorer,forge,sound};
+  return {seeded,shuffle,segments,base,memory,explorer,forge,sound};
 })();

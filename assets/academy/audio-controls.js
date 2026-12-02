@@ -121,9 +121,22 @@
     }
     return entry;
   }
-  function prime(urls) { for (const url of new Set(urls)) if (url) makeAsset(url); }
+  const warmQueue=new Set();let warming=0;
+  function warm(){
+    while(warming<2 && warmQueue.size){
+      const url=warmQueue.values().next().value;warmQueue.delete(url);
+      if(assets.has(url))continue;
+      const entry=makeAsset(url);
+      if(entry.ready){warming++;entry.ready.finally(()=>{warming--;warm();});}
+    }
+  }
+  function prime(urls){
+    for(const url of urls)if(url&&!assets.has(url))warmQueue.add(url);
+    warm();
+  }
   async function pronounce(url, ticket) {
     if (ticket !== sequence) return false;
+    warmQueue.delete(url);
     const asset = makeAsset(url);
     if (asset.ready && !asset.buffer) await asset.ready;
     if (ticket !== sequence) return false;
@@ -159,6 +172,7 @@
   }
   const cues = {
     success:[[659,0,.08],[988,.065,.12]],
+    gameComplete:[[523,0,.12],[659,.105,.13],[784,.22,.15],[1047,.36,.34]],
     guardian:[[659,0,.085],[880,.06,.095],[1175,.12,.14]],
     wrong:[[277,0,.08],[220,.06,.12]],
     capture:[[740,0,.065],[1110,.05,.11]],
@@ -196,6 +210,10 @@
     return pronounce(url,ticket);
   }
   function effect(kind) { cancel(); return playCue(kind); }
+  function effectSequence(kinds) {
+    cancel();const ticket=sequence;
+    return (async()=>{for(const kind of (kinds||[])){if(ticket!==sequence)return;await playCue(kind);}})();
+  }
 
   const trigger = document.createElement('button'), panel = document.createElement('dialog');
   trigger.type = 'button'; trigger.className = 'muf-audio-toggle'; trigger.title = 'Pengaturan audio';
@@ -249,5 +267,5 @@
   document.addEventListener('visibilitychange',() => { if (document.hidden) cancel(); syncMusic(); });
   window.addEventListener('pagehide',() => { cancel(); activated = false; syncMusic(); });
   applySettings();
-  window.MufroAudio = { prime, speak, correct, effect, stop:cancel };
+  window.MufroAudio = { prime, speak, correct, effect, effectSequence, stop(){warmQueue.clear();cancel();} };
 })();
