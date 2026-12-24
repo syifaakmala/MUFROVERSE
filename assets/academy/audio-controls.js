@@ -1,14 +1,15 @@
-/* Original MUFROVERSE menu score and interaction sounds, synthesized in the browser. */
+/* Glass Canopy plays only in the outer document. The original game cues use Web Audio. */
 (() => {
   'use strict';
   const storageKey = 'mufroverse:audio:v1';
-  const defaults = { music: 32, effects: 65, arabic: 90 };
+  const defaults = { music: 67, effects: 84, arabic: 100 };
   let settings = {};
   function readSettings() {
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
     for (const [channel, volume] of Object.entries(defaults)) {
-      const value = saved[channel];
+      let value = saved[channel];
+      if(!saved.mixV6 && value===({music:32,effects:65,arabic:90})[channel])value=volume;
       settings[channel] = Number.isFinite(value) ? Math.min(100, Math.max(0, value)) : volume;
       settings[channel + 'Muted'] = saved[channel + 'Muted'] === true;
     }
@@ -17,22 +18,49 @@
   const volume = channel => settings[channel + 'Muted'] ? 0 : settings[channel] / 100;
   let ctx, musicBus, effectsBus, arabicBus, activated = false;
   let sequence = 0, stopVoice = null, stopEffect = null, currentElement = null;
-  let musicTimer = 0, nextBeat = 0, beat = 0, playingMusic = false;
+  let refreshMeter=null;
+  let wanted=false, pendingPlay=false, musicNode=null;
   const assets = new Map();
   const environment = document.getElementById('planetEnvironment');
   const orbit = document.getElementById('orbitExperience');
   const inGame = () => !environment || !environment.hidden || !!environment.querySelector('iframe') || orbit?.classList.contains('is-entering');
-  const musicEligible = () => activated && !document.hidden && !inGame() && volume('music') > 0;
+  // Keep a single score in the host. Even local file frames can signal a mix change.
+  const hosted = parent!==window && new URLSearchParams(location.search).get('host')==='galaxy';
+  const music=hosted?null:new Audio(new URL('../../audio/Glass_Canopy.mp3',document.currentScript.src).href);
+  if(music){music.loop=true;music.preload='auto';music.id='ambientTrack';document.body.append(music);}
+  let playingGame=false;
+  const level = () => volume('music') * .38 * (playingGame ? .63 : 1);
+  const musicEligible = () => activated && !document.hidden && !hosted && volume('music') > 0;
+  function mix(active) {
+    playingGame=!!active;
+    if(hosted)parent.postMessage({kind:'mufro:mix',active:playingGame},'*');
+    syncMusic(.45);
+  }
+  if(environment) window.addEventListener('message',e=>{
+    if(!e.source || e.source!==environment.querySelector('iframe')?.contentWindow)return;
+    if(e.data?.kind==='mufro:mix')mix(e.data.active);
+    if(e.data?.kind==='mufro:unlock')unlock();
+    if(e.data?.kind==='mufro:volume'){
+      const m=e.data.music;
+      if(Number.isFinite(m)){settings.music=Math.min(100,Math.max(0,m));settings.musicMuted=!!e.data.muted;applySettings();}
+    }
+  });
   function ensureContext() {
     if (!ctx) {
       const AudioCtor = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtor) return;
       try {
         ctx = new AudioCtor();
-        const bus = () => { const gain = ctx.createGain(); gain.connect(ctx.destination); return gain; };
+        const limiter=ctx.createDynamicsCompressor();
+        limiter.threshold.value=-6;limiter.knee.value=5;limiter.ratio.value=10;limiter.attack.value=.003;limiter.release.value=.19;
+        limiter.connect(ctx.destination);
+        const bus = () => { const gain = ctx.createGain(); gain.connect(limiter); return gain; };
         musicBus = bus(); musicBus.gain.value = 0;
-        effectsBus = bus(); effectsBus.gain.value = volume('effects');
-        arabicBus = bus(); arabicBus.gain.value = volume('arabic');
+        if(music && location.protocol!=='file:'){
+          try{musicNode=ctx.createMediaElementSource(music);musicNode.connect(musicBus);music.volume=1}catch{}
+        }
+        effectsBus = bus(); effectsBus.gain.value = volume('effects')*1.5;
+        arabicBus = bus(); arabicBus.gain.value = volume('arabic')*1.24;
       } catch { ctx = null; }
     }
     return ctx;
@@ -54,46 +82,27 @@
     oscillator.onended = () => { oscillator.disconnect(); envelope.disconnect(); };
     return oscillator;
   }
-  // Eight-bar open-voiced score in D major, with a sparse bell melody.
-  const chords = [[50,57,64,66],[47,54,62,66],[43,55,59,66],[45,52,62,64]];
-  const melody = [74,0,0,69,0,0,73,0, 71,0,0,0,66,0,69,0, 67,0,74,0,0,0,71,0, 69,0,0,73,0,0,0,0];
-  const frequency = midi => 440 * Math.pow(2,(midi - 69) / 12);
-  function pumpMusic() {
-    if (!playingMusic || ctx.state !== 'running') return;
-    if (nextBeat < ctx.currentTime - .25) nextBeat = ctx.currentTime + .06;
-    while (nextBeat < ctx.currentTime + .35) {
-      const bar = Math.floor(beat / 8) % chords.length;
-      if (beat % 8 === 0) {
-        for (const midi of chords[bar]) tone(musicBus,frequency(midi),nextBeat,3.8,.08,'sine',.7);
-      }
-      const note = melody[beat % melody.length];
-      if (note) {
-        tone(musicBus,frequency(note),nextBeat,1.05,.066,'sine',.02);
-        tone(musicBus,frequency(note + 12),nextBeat,.57,.016,'sine',.015);
-      }
-      beat++; nextBeat += .49;
-    }
-  }
-  function syncMusic() {
-    if (!ctx) return;
-    const wanted = musicEligible() && ctx.state === 'running';
-    if (wanted === playingMusic) return;
-    playingMusic = wanted;
-    if (wanted) {
-      ramp(musicBus.gain,volume('music'),.7);
-      nextBeat = ctx.currentTime + .06; beat = 0;
-      pumpMusic(); musicTimer = window.setInterval(pumpMusic,160);
-    } else {
-      clearInterval(musicTimer); musicTimer = 0; ramp(musicBus.gain,0,.95);
+  function syncMusic(fade=.1){
+    if(!music)return;
+    wanted=musicEligible();
+    const gain=wanted?level():0;
+    if(musicNode)ramp(musicBus.gain,gain,typeof fade==='number'?fade:.1);
+    else music.volume=gain;
+    if(!wanted){music.pause();return;}
+    if(music.paused&&!pendingPlay){
+      pendingPlay=true;
+      music.play().catch(()=>{}).finally(()=>{pendingPlay=false;if(!wanted)music.pause()});
     }
   }
   function unlock() {
+    if(activated&&ctx?.state==='running'&&(!music||!music.paused||!volume('music')))return;
+    if(hosted)parent.postMessage({kind:'mufro:unlock'},'*');
     activated = true;
-    if (!ensureContext()) return;
+    if (!ensureContext()){syncMusic();return;}
     if (ctx.state !== 'running') ctx.resume().then(syncMusic).catch(() => {});
     syncMusic();
   }
-  for (const e of ['pointerdown','keydown']) document.addEventListener(e,unlock,{capture:true,passive:true});
+  for (const e of ['pointerdown','pointerup','keydown']) document.addEventListener(e,unlock,{capture:true,passive:true});
   function cancel() {
     sequence++;
     if (stopEffect) stopEffect();
@@ -121,19 +130,46 @@
     }
     return entry;
   }
-  function prime(urls) { for (const url of new Set(urls)) if (url) makeAsset(url); }
+  const warmQueue=new Set();let warming=0;
+  function warm(){
+    while(warming<2 && warmQueue.size){
+      const url=warmQueue.values().next().value;warmQueue.delete(url);
+      if(assets.has(url))continue;
+      const entry=makeAsset(url);
+      if(entry.ready){warming++;entry.ready.finally(()=>{warming--;warm();});}
+    }
+  }
+  function prime(urls){
+    for(const url of urls)if(url&&!assets.has(url))warmQueue.add(url);
+    warm();
+  }
   async function pronounce(url, ticket) {
     if (ticket !== sequence) return false;
+    warmQueue.delete(url);
     const asset = makeAsset(url);
     if (asset.ready && !asset.buffer) await asset.ready;
     if (ticket !== sequence) return false;
     return new Promise(resolve => {
-      let source, element, timer, ended = false;
+      let source, element, timer, startedAt=0, playing=false, ended=false;
+      const meter=window.createMufroVoiceMeter?.(url,()=>element?element.currentTime:ctx.currentTime-startedAt);
+      function syncMeter(){
+        const audible=!ended && !document.hidden && volume('arabic')>0 &&
+          (element ? playing && !element.paused && !element.muted && element.volume>0 :
+                     source && ctx.state==='running');
+        meter?.set(!!audible);
+      }
+      function mediaPlaying(){playing=true;syncMeter()}
+      function mediaSilent(){playing=false;syncMeter()}
+      if(meter)refreshMeter=syncMeter;
       function finish(ok) {
         if (ended) return;
-        ended = true; clearTimeout(timer);
+        ended=true;clearTimeout(timer);
+        meter?.set(false);
+        if(refreshMeter===syncMeter)refreshMeter=null;
+        if(source&&meter)ctx.removeEventListener('statechange',syncMeter);
         if (source) { source.onended = null; try { source.stop(); } catch {} source.disconnect(); }
         if (element) {
+          element.onplaying=element.onwaiting=element.onpause=element.onseeking=element.onvolumechange=null;
           element.onended = element.onerror = null; element.pause();
           if (currentElement === element) currentElement = null;
         }
@@ -144,7 +180,10 @@
       stopVoice = onCancel;
       if (asset.buffer && ctx?.state === 'running') {
         source = ctx.createBufferSource(); source.buffer = asset.buffer;
-        source.connect(arabicBus); source.onended = () => finish(true); source.start();
+        source.connect(arabicBus); source.onended = () => finish(true);
+        startedAt=ctx.currentTime;
+        try { source.start(startedAt); } catch { finish(false);return; }
+        if(meter){ctx.addEventListener('statechange',syncMeter);syncMeter();}
         timer = setTimeout(() => finish(false),(asset.buffer.duration + 3) * 1000);
       } else {
         element = asset.element || (asset.element = new Audio(url));
@@ -152,6 +191,11 @@
         try { element.currentTime = 0; } catch {}
         element.volume = volume('arabic'); element.muted = volume('arabic') === 0;
         element.onended = () => finish(true); element.onerror = () => finish(false);
+        if(meter){
+          element.onplaying=mediaPlaying;
+          element.onwaiting=element.onpause=element.onseeking=mediaSilent;
+          element.onvolumechange=syncMeter;
+        }
         timer = setTimeout(() => finish(false),12000);
         element.play().catch(() => finish(false));
       }
@@ -159,6 +203,7 @@
   }
   const cues = {
     success:[[659,0,.08],[988,.065,.12]],
+    gameComplete:[[523,0,.12],[659,.105,.13],[784,.22,.15],[1047,.36,.34]],
     guardian:[[659,0,.085],[880,.06,.095],[1175,.12,.14]],
     wrong:[[277,0,.08],[220,.06,.12]],
     capture:[[740,0,.065],[1110,.05,.11]],
@@ -196,6 +241,10 @@
     return pronounce(url,ticket);
   }
   function effect(kind) { cancel(); return playCue(kind); }
+  function effectSequence(kinds) {
+    cancel();const ticket=sequence;
+    return (async()=>{for(const kind of (kinds||[])){if(ticket!==sequence)return;await playCue(kind);}})();
+  }
 
   const trigger = document.createElement('button'), panel = document.createElement('dialog');
   trigger.type = 'button'; trigger.className = 'muf-audio-toggle'; trigger.title = 'Pengaturan audio';
@@ -207,10 +256,11 @@
   const controls = {};
   function applySettings() {
     if (ctx) {
-      ramp(effectsBus.gain,volume('effects'),.025); ramp(arabicBus.gain,volume('arabic'),.025);
-      if (playingMusic && musicEligible()) ramp(musicBus.gain,volume('music'),.08);
+      ramp(effectsBus.gain,volume('effects')*1.5,.025); ramp(arabicBus.gain,volume('arabic')*1.24,.025);
+
     }
     if (currentElement) { currentElement.volume = volume('arabic'); currentElement.muted = volume('arabic') === 0; }
+    refreshMeter?.();
     for (const [channel,ui] of Object.entries(controls)) {
       ui.slider.value = settings[channel]; ui.value.textContent = settings[channel] + '%';
       ui.mute.checked = settings[channel + 'Muted'];
@@ -218,6 +268,8 @@
     syncMusic();
   }
   function saveSettings() {
+    settings.mixV6=true;
+    if(hosted)parent.postMessage({kind:'mufro:volume',music:settings.music,muted:settings.musicMuted},'*');
     try { localStorage.setItem(storageKey,JSON.stringify(settings)); } catch {}
     applySettings();
   }
@@ -240,7 +292,7 @@
     const r = panel.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) panel.close();
   } });
   if (environment) {
-    const sync = () => { trigger.hidden = inGame(); syncMusic(); };
+    const sync = () => { trigger.hidden = inGame();if(!inGame()&&playingGame)mix(false); syncMusic(); };
     new MutationObserver(sync).observe(environment,{childList:true,attributes:true,attributeFilter:['hidden']});
     if (orbit) new MutationObserver(sync).observe(orbit,{attributes:true,attributeFilter:['class']});
     sync();
@@ -248,6 +300,12 @@
   window.addEventListener('storage', e => { if (e.key === storageKey || e.key === null) { readSettings(); applySettings(); } });
   document.addEventListener('visibilitychange',() => { if (document.hidden) cancel(); syncMusic(); });
   window.addEventListener('pagehide',() => { cancel(); activated = false; syncMusic(); });
+  // Try the landing page immediately. A blocked play is retried on user activation.
+  if(music && location.protocol==='file:')activated=true;
   applySettings();
-  window.MufroAudio = { prime, speak, correct, effect, stop:cancel };
+  if(music && location.protocol!=='file:'){
+    ensureContext();activated=true;
+    if(!ctx||ctx.state==='running')syncMusic();
+  }
+  window.MufroAudio = { mix, prime, speak, correct, effect, effectSequence, stop(){warmQueue.clear();cancel();} };
 })();

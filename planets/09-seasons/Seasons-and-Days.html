@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id" translate="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="google" content="notranslate"><title>Seasons and Days Planet · MUFROVERSE</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../assets/academy/academy.css">
+<link rel="stylesheet" href="../../assets/academy/mission-effects.css">
+<link rel="stylesheet" href="../../assets/academy/audio-controls.css">
+<link rel="stylesheet" href="../../assets/academy/license.css">
+<link rel="stylesheet" href="../../assets/academy/cursor.css">
+<link rel="stylesheet" href="../../assets/nova/shared.css">
+<link rel="stylesheet" href="../../assets/nova/map.css">
+<link rel="stylesheet" href="../../assets/nova/play.css">
+</head>
+<body data-planet="seasons-days" data-world="9">
+<main class="shell">
+<header class="map-head">
+ <div class="ac-brand"><img src="../../assets/identity/96278770b2bc.webp" alt=""><b>MUFROVERSE</b></div>
+ <div class="heading"><div class="kicker">Mission Map</div><h1>Seasons and Days Planet</h1></div>
+ <button id="passport" class="pilot" aria-label="Progres misi"></button>
+</header>
+<div class="progress"><span id="count">0 / 5</span> misi<i id="bar"></i></div>
+<div class="sky"><i></i><i></i><i></i></div>
+<div class="stage">
+<div id="map" class="map">
+ <div class="ring"></div>
+ <img class="land" src="../../assets/nova/island.webp" alt="" draggable="false">
+ <div class="water"></div><div class="mist"></div>
+ <svg class="routes" viewBox="0 0 1774 887" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <button class="site" data-id="memory" data-place="Seasons and Days Planet · Misi 01" style="--x:17%;--y:48%">
+    <img class="building" draggable="false" src="../../assets/nova/site1.webp" alt="">
+    <span class="label"><span class="ordinal">01<i class="state"></i></span><strong>Memory Quest</strong></span></button>
+<button class="site" data-id="word" data-place="Seasons and Days Planet · Misi 02" style="--x:28%;--y:20%">
+    <img class="building" draggable="false" src="../../assets/nova/site2.webp" alt="">
+    <span class="label"><span class="ordinal">02<i class="state"></i></span><strong>Word Explorer</strong></span></button>
+<button class="site" data-id="letter" data-place="Seasons and Days Planet · Misi 03" style="--x:50%;--y:63%">
+    <img class="building" draggable="false" src="../../assets/nova/site3.webp" alt="">
+    <span class="label"><span class="ordinal">03<i class="state"></i></span><strong>Letter Forge</strong></span></button>
+<button class="site" data-id="sound" data-place="Seasons and Days Planet · Misi 04" style="--x:83%;--y:48%">
+    <img class="building" draggable="false" src="../../assets/nova/site4.webp" alt="">
+    <span class="label"><span class="ordinal">04<i class="state"></i></span><strong>Sound Hunter</strong></span></button>
+<button class="site" data-id="guardian" data-place="Seasons and Days Planet · Misi 05" style="--x:72%;--y:20%">
+    <img class="building" draggable="false" src="../../assets/nova/site5.webp" alt="">
+    <span class="label"><span class="ordinal">05<i class="state"></i></span><strong>Guardian Challenge</strong></span></button>
+<button class="site" data-id="learn" data-place="Seasons and Days Planet · Pusat belajar" style="--x:50%;--y:11%">
+    <img class="building" draggable="false" src="../../assets/nova/landmark9.webp" alt="">
+    <span class="label"><span class="ordinal">06<i class="state"></i></span><strong>Learn Mufrodat</strong></span></button>
+
+ <div class="pilot-walker" aria-hidden="true"><div class="suit"><i></i><i></i><i></i></div></div>
+ </div>
+</div>
+<button class="flyby" aria-label="Mainkan animasi planet"><img src="../../assets/nova/fly9.webp" alt=""></button>
+<footer class="dock">
+ <button id="back" class="glass">← <span>Galaxy Map</span></button>
+ <button id="study" class="glass"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M12 6Q7 2 2 5V20Q7 17 12 20Q17 17 22 20V5Q17 2 12 6V20"/></svg>Learn Mufrodat</button>
+ <button id="badges" class="glass"><img src="../../assets/nova/icon7.webp" alt="">Badges <span>0 / 6</span></button>
+</footer></main>
+<dialog class="modal" id="modal" aria-labelledby="mtitle"><button class="close" id="close" aria-label="Tutup">×</button>
+<img class="mission-icon" alt="" hidden><div class="eyebrow" id="place"></div><h2 id="mtitle"></h2><p id="mdesc"></p><button class="action" id="action"></button></dialog>
+<div class="rocket-cursor" id="rocketCursor" aria-hidden="true"><svg viewBox="0 0 32 42" fill="none"><g transform="rotate(-30 16 21)"><path class="cursor-flame" d="M12 29 16 41 20 29" fill="#ffbd63" stroke="#ffe7a9" stroke-width="1.4"/><path d="M10 22 4 31 13 28M22 22 28 31 19 28" fill="#8c79cf" stroke="#d4c8ff" stroke-width="1.1"/><path d="M16 2C8 10 8 19 11 30h10c3-11 3-20-5-28Z" fill="#f7fbff" stroke="#77dff2" stroke-width="1.5"/><path d="M16 2c-3 4-4 7-4.5 10h9C20 9 19 6 16 2Z" fill="#8eeaff"/><circle cx="16" cy="18" r="4" fill="#14365b" stroke="#9cf1ff" stroke-width="1.3"/><circle cx="14.8" cy="16.8" r="1.1" fill="#e8fdff"/></g></svg></div>
+<script src="../../assets/academy/voice-meter.js"></script>
+<script src="../../assets/academy/audio-controls.js"></script>
+<script src="../../assets/academy/vocabulary.js"></script>
+<script src="../../assets/academy/badge-art.js"></script>
+<script src="../../assets/academy/license.js"></script>
+<script src="../../assets/academy/challenges.js"></script>
+<script src="../../assets/nova/map.js"></script>
+<script src="../../assets/academy/academy.js" data-topic="seasons-days"></script>
+<script src="../../assets/academy/cursor.js"></script>
+</body></html>

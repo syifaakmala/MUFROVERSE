@@ -1,0 +1,72 @@
+:root{
+ --sky:url("cosmos.webp");
+ --frost:linear-gradient(159deg,#173e83eb 0,#071947fa 34%,#031037f5 67%,#194493ef);
+ --bevel:inset 0 2px 3px #e9faff85,inset 0 0 15px #2594ff80,0 0 12px #007aff60;
+ --edge:inset 0 2px 3px #ffffffb5,inset 0 -4px 15px #27a9ffd1,0 0 4px #51ccff,0 0 20px #0d66ffd4;
+ --power:linear-gradient(105deg,#14aff2,#064cd7 30%,#2253ef 70%,#00ddf3);
+}
+.glass,.nova-tabs button,.ac-nav .map-return,.academy .secondary,.academy .listen,.academy .primary,.modal#modal .action,button.muf-audio-toggle{
+ background:var(--frost);border:1px solid #6dceff;color:#f5faff;box-shadow:var(--bevel);border-radius:99px;
+}
+.nova-tabs button.active,.academy .primary,.modal#modal .action,.glass:hover,.glass:focus-visible{background:var(--power);border-color:#bcffff;color:#fff;box-shadow:var(--edge)}
+.nova-tabs button,.glass{transition:filter .16s,translate .16s;min-height:42px;font:600 clamp(13px,1.15vw,19px) 'Space Grotesk',sans-serif;padding:.6em 1.3em}
+.glass:hover,.nova-tabs button:hover{filter:brightness(1.22);translate:0 -2px}
+button.muf-audio-toggle{height:clamp(44px,4vw,58px);width:clamp(44px,4vw,58px);left:max(env(safe-area-inset-left),2vw);bottom:max(env(safe-area-inset-bottom),3vh);z-index:76}
+button.muf-audio-toggle svg{height:55%;width:55%}
+dialog.muf-audio-dialog{background:var(--frost);border:1px solid #82cfff;box-shadow:var(--edge)}
+.pilot{display:flex;align-items:center;text-align:left;gap:12px;background:linear-gradient(120deg,#173471d9,#040f31ed);color:white;padding:4px 21px 4px 5px;border-radius:99px;border:1px solid #79bfff;box-shadow:inset 0 0 13px #3383ff5e,0 0 11px #3b56fa52}
+.pilot img{border-radius:50%;height:clamp(33px,3.6vw,56px);aspect-ratio:1;object-fit:cover;object-position:50% 25%;box-shadow:0 0 8px #417fff}
+.pilot b,.pilot small{display:block;white-space:nowrap;max-width:12vw;overflow:hidden;text-overflow:ellipsis}
+.pilot b{font-size:clamp(14px,1.2vw,21px)}.pilot small{color:#d2e7ff;font-size:clamp(10px,.96vw,15px)}
+.kicker,.ac-eyebrow{font:700 clamp(12px,1.18vw,19px) 'Space Grotesk',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#56f4ff;text-shadow:0 0 11px #037cfb}
+.ac-brand{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(12px,1.24vw,22px);letter-spacing:.14em}
+.ac-brand img,.orbit-brand-logo,.mq-back img,.landing-orbit img{filter:brightness(1.42) saturate(1.45) hue-rotate(-20deg) drop-shadow(0 0 9px #0383ff)}
+.heading h1,.ac-heading h1,.nova-title{color:#f6fbff;text-shadow:0 0 6px #2681fa,0 0 20px #226af8af;text-align:center;letter-spacing:.105em;text-transform:uppercase;font:800 clamp(25px,3vw,54px)/1.22 Orbitron,sans-serif;letter-spacing:.105em;margin:.1em auto 0}
+.heading:after,.ac-heading:after,.nova-title:after{content:"";display:block;margin:.48em auto 0;height:2px;width:min(28vw,390px);background:linear-gradient(90deg,transparent,#0189ff,white,#0189ff,transparent);box-shadow:0 1px 12px #00aeff7a}
+.heading:before,.ac-heading:before{position:absolute;content:"";bottom:-3px;width:8px;height:8px;background:white;box-shadow:0 0 10px 3px #009aff;left:calc(50% - 4px);transform:rotate(45deg)}
+@media(max-width:780px){.pilot div{display:none}.pilot{padding:3px}.ac-brand b{display:none}}
+.nova-gallery,.badge-detail{border:0;background:linear-gradient(#00083149,#0108275c),var(--sky) center/cover fixed;color:#fff;font:600 clamp(14px,1.35vw,22px) 'Space Grotesk',sans-serif;overflow:auto;overscroll-behavior:contain}
+.nova-gallery{position:fixed;inset:0}
+.nova-gallery *,.badge-detail *{box-sizing:border-box}
+.nova-gallery button,.badge-detail button{color:inherit;font-family:inherit}
+.gallery-shell{padding:3vh 3.5vw 2vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vh,32px);text-align:center}
+.gallery-head,.gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%}
+.gallery-head h1{font-size:clamp(18px,2.23vw,43px);letter-spacing:.04em}
+.my-xp,.nova-tabs,.nova-tabs button,.planet-switch,.master-strip,.trophy,.supreme{display:flex;align-items:center;justify-content:center;gap:.65em}
+.my-xp,.trophy.gold small,.award-tier{color:#ffe09d}
+.my-xp img{height:2.1em}
+.nova-tabs{flex-wrap:wrap}.nova-tabs button img{height:1.5em}.nova-tabs button{font-size:clamp(11px,1.12vw,19px)}
+.gallery-content{width:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+.planet-switch{gap:1.5em}.planet-switch h2,.supreme h2{margin:0;text-transform:uppercase;font:700 clamp(17px,1.6vw,28px) Orbitron,sans-serif;letter-spacing:.06em}
+.planet-switch div{min-width:18vw}.planet-switch small{display:block;margin-top:5px;color:#66f7ff}
+.planet-switch button,.badge-detail>.glass{padding:0;width:42px;font-size:26px;line-height:1}
+.trophies,.masters{display:grid;width:100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:1vw;max-width:1720px}
+.trophy{background:transparent;border:none;padding:0;flex-direction:column;gap:.2em;font:inherit;color:white;text-shadow:0 1px 10px #00102a}
+.trophy .license-medal{width:min(100%,27vh);height:auto;aspect-ratio:1;filter:drop-shadow(0 0 9px #3258f785);transition:transform .22s}
+.trophy:hover .license-medal,.trophy:focus-visible .license-medal{transform:translateY(-6px) scale(1.05)}
+.trophy strong{font-size:clamp(12px,1.27vw,21px)}.trophy small,.master-strip small{display:block;color:#bed6ff}
+.trophy.bronze small{color:#ffb688}.trophy.silver small{color:#e4e8ff}
+.master-strip{background:var(--frost);border:1px solid #6de5ff;box-shadow:var(--edge);color:white;border-radius:2em;padding:.12em 2em;gap:1.5em;font:inherit;text-align:left}
+.master-strip img{height:clamp(65px,13vh,155px);width:auto}.master-strip span{font-size:1.6em;color:#95fadc}
+.browse-note{font-size:clamp(12px,1.12vw,17px);color:#d1dfff;margin:4px 0}
+.gallery-footer,.signout{font-size:clamp(12px,1.02vw,16px);color:#b4d3fd;flex-wrap:wrap}
+.signout{padding:8px 12px;border-radius:30px;border:1px solid #5272b6;background:#03133a}
+.masters{grid-template-columns:repeat(10,minmax(0,1fr));row-gap:2vh;max-width:1440px}
+.masters .trophy{grid-column:span 2}
+.masters img.license-medal{width:min(100%,23vh)}.supreme{flex-direction:column;gap:18px}.supreme img.license-medal{width:min(62vw,43vh);height:auto;filter:drop-shadow(0 0 18px #158bff7e)}
+.badge-detail{width:min(445px,92vw);text-align:center;padding:26px 18px;border:1px solid #85f4ff;box-shadow:var(--edge);border-radius:26px;background:var(--frost);font-size:16px;margin:auto}
+.badge-detail::backdrop{background:#000619c9;backdrop-filter:blur(5px)}
+.badge-detail>.glass{position:absolute;top:10px;right:10px;min-height:34px;width:34px}
+.badge-detail .license-medal{width:min(70%,32vh);margin:13px auto 0;height:auto;filter:drop-shadow(0 0 14px #147af6)}
+.badge-detail h2{margin:0}.badge-detail p{margin:10px auto}.badge-detail .kicker{font-size:12px;letter-spacing:.13em}.badge-detail .nova-tabs button{padding:.5em 1em;font-size:14px}
+@media(max-width:840px){
+ .gallery-head{display:grid;grid-template-columns:1fr 1fr}.gallery-head h1{grid-column:1/-1;grid-row:2}.gallery-head .glass{justify-self:start}.my-xp{justify-self:end}
+ .trophies,.masters{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.masters .trophy,.masters .trophy:nth-child(6){grid-column:auto}.trophy img.license-medal{width:min(100%,18vh)}
+ .nova-tabs{gap:6px}.nova-tabs button{padding:.45em .8em;min-height:36px}.gallery-shell{padding:15px 3vw;gap:12px}.gallery-footer{justify-content:center}
+ .nova-tabs button img{display:none}.trophy strong{font-size:12px}.master-strip{padding:3px 14px;gap:.8em}.master-strip img{height:66px}
+}
+:root{--frost:radial-gradient(ellipse 120% 48% at 14% -8%,#7ae8ff4f,transparent 79%),radial-gradient(ellipse 94% 35% at 92% 118%,#a077ff6b,transparent),linear-gradient(154deg,#173f80e8,#071947f3 36%,#030f34ec 70%,#164895e8)}
+button.glass,.nova-tabs button,.academy .round-card,.learn-card,.modal#modal{box-shadow:inset 0 2px 3px #adf0ff66,inset 0 -4px 15px #397dff55,0 5px 16px #010e375e}
+button.glass:hover,.nova-tabs button.active{box-shadow:var(--edge)}
+@media(any-pointer:fine){html body.rocket-mode,body.rocket-mode *{cursor:none!important}}
+@media(max-width:540px){.masters .trophy:last-child{grid-column:2}.planet-switch h2{font-size:16px}.planet-switch{gap:9px}.gallery-head{flex-wrap:wrap}.gallery-head h1{order:3;width:100%}}

@@ -1,0 +1,113 @@
+@font-face{font-family:Arabic;src:url("../academy/NotoNaskhArabic.ttf")}
+.space-bg,.orbit-experience{background:#010428 var(--sky) center/cover}
+.experience .space-bg{transform:scaleX(-1)}
+.brand-sub{font-family:'Space Grotesk',sans-serif;line-height:1.35;padding:.73em 2.4em;color:#dceaff;box-shadow:inset 0 1px 2px #b7dcff95,inset 0 -3px 14px #2f74f077,0 0 18px #146bff3b;border-radius:40px;border:1px solid #899fff97;background:linear-gradient(130deg,#05286077,#0410399c,#5625987c)}
+
+.landing-core{gap:clamp(21px,5vh,46px)}
+.landing-orbit{width:clamp(164px,18vw,300px);height:clamp(106px,11.5vw,192px);position:relative}
+.landing-orbit:before{display:block;content:"";position:absolute;inset:0;transform:rotate(-12deg);border-radius:63% 37% 47% 53% / 53% 37% 63% 47%;border:1px solid #b5deff;background:radial-gradient(ellipse at 25% 18%,#3a84f8a8,transparent 32%),linear-gradient(148deg,#019fee80,#12184a8a 45%,#4430a397);box-shadow:inset 0 0 4px 2px #e4f3ff88,inset 9px -6px 21px #00acffb5,inset -11px 9px 17px #ae4bff91,0 0 44px #256bffc4}
+.landing-orbit:after{display:block;content:"";position:absolute;width:11%;aspect-ratio:1;background:#fff;top:1%;right:9%;box-shadow:0 0 12px white;clip-path:polygon(50% 0,56% 43%,100% 50%,56% 57%,50% 100%,44% 57%,0 50%,44% 43%)}
+.landing-orbit img{position:absolute;width:62%;height:70%;filter:brightness(1.48) saturate(1.3) drop-shadow(0 0 12px #127fff)}
+.landing-caption{font:600 clamp(11px,1.1vw,17px) 'Space Grotesk',sans-serif;color:#d3eaff;letter-spacing:.36em;text-shadow:0 0 12px #548aff}
+#exploreBtn{border:1px solid #b2e4ff;background:linear-gradient(120deg,#057af1a8,#161555cb 52%,#8232b8bf);box-shadow:var(--edge),inset -8px -7px 15px #df71ff,0 12px 38px #146dff8c;font:600 clamp(16px,1.43vw,25px) 'Space Grotesk',sans-serif;color:white;padding:.91em 2.32em;min-width:225px;min-height:46px;letter-spacing:.02em;text-shadow:0 2px 3px #00194d}
+#exploreBtn span{margin-left:8px}
+.brand-word{font:800 italic clamp(35px,5.04vw,83px) / 1.22 'Space Grotesk',sans-serif;transform:skew(-9deg);background:linear-gradient(160deg,#76a4ef,#fff 35%,#50e3ff 60%,#7856ff 80%,#ffbeff);color:transparent;background-clip:text;letter-spacing:-.066em;filter:drop-shadow(0 0 12px #1c78ed)}
+.brand-word .cyan{color:inherit;text-shadow:none}
+.brand-tagline{color:#e7f1ff;letter-spacing:.37em}
+.brand-title.docked{text-align:center}
+.brand-sub{display:inline-block;font-size:clamp(8px,.8vw,14px)}
+
+.orbit-planet{background:url('fly6.webp') center/contain no-repeat;box-shadow:none;width:84px;left:66%;bottom:16%;rotate:-15deg}
+.orbit-planet:after{display:none}
+.passport-wrap:has(.mufro-account){padding:10px;max-height:96dvh;scrollbar-width:thin}
+.passport-card{border-radius:clamp(24px,3vw,52px);background:linear-gradient(155deg,#0c3165ef,#051644f7 40%,#040d33f5 70%,#241762ef);box-shadow:var(--bevel),inset -5px -10px 14px #aa57ff7d,inset 6px -5px 11px #02d2ff73;border-color:#b1cbff;padding:clamp(20px,2vw,37px) clamp(19px,2.45vw,49px)}
+.passport-emblem{background:url('../identity/96278770b2bc.webp') center/contain no-repeat;box-shadow:none;border:0;filter:brightness(1.42) hue-rotate(-12deg) drop-shadow(0 0 9px #028dff)}
+.passport-emblem svg,.passport-foot,.role-card .role-desc,.photo-caption,.section-hint,.registry,.validation-note{display:none}
+.steps{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;padding:13px;border-radius:18px;background:linear-gradient(115deg,#43dcff13,#7975ed30);border:1px solid #c8e6ff40;color:#53eeff;font-size:13px}
+.steps span{width:32px;height:32px;border-radius:50%;border:1px solid #8cceff;box-shadow:var(--bevel);display:grid;place-items:center;font-size:16px}
+.steps i{width:24%;height:2px;background:#49d3ff;box-shadow:0 0 11px #00f7ff}
+.steps b{font-size:12px;text-transform:uppercase;letter-spacing:.095em}
+[data-step=account] :is(.passport-main,.role-section){display:none}
+[data-step=account] .steps span:not(.first){opacity:.38}
+.passport-subtitle{font-size:10px}.field-label,.section-title{font-size:12px;color:#d7eaff}
+.name-input,.role-card,.gender-btn,.mufro-account input{border:1px solid #527ccb;background:linear-gradient(145deg,#12366b99,#0e1b44cb);box-shadow:inset 0 0 8px #5593ff38;border-radius:14px;min-height:43px}
+.role-card{padding:9px;min-height:50px}.role-name,.gender-btn{font-size:13px}
+.role-card.selected,.gender-btn.selected{background:linear-gradient(135deg,#035fcd,#052b70);box-shadow:var(--edge)}
+.mufro-account{font:500 14px/1.42 'Space Grotesk',sans-serif;color:#bcdcff}
+.mufro-account p{font-size:12px}.mufro-account .google{width:100%;color:white;font-size:16px;padding:12px 10px;box-shadow:var(--bevel);border-radius:16px;background:var(--frost);margin:10px 0}
+.mufro-account .google:before{content:'G';color:#71e4ff;font:800 1.24em system-ui;margin-right:10px}
+.mufro-account h3{text-align:center;padding:7px 0;font-size:12px;text-transform:uppercase;letter-spacing:.11em}
+.mufro-account input{display:block;margin:5px 0;padding:11px 16px}
+.mufro-account .account-actions{justify-content:space-between}
+.mufro-account .account-actions button,.previous-step{color:#b9d9ff;background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:4px;font-size:12px}
+.previous-step{position:relative;margin-top:8px}
+.continue-btn{border-radius:40px;font-size:14px;min-height:46px}
+.continue-btn.ready,.continue-btn.ready:hover{background:linear-gradient(105deg,#1de0fa 0%,#96e8ff 40%,#ce8bff);box-shadow:var(--edge),inset -4px -4px 13px #f76fff;color:#051e58;border-color:white}
+.orbit-brand,.orbit-profile,#collectionShortcut{top:3.3vh}
+.orbit-brand{left:3vw}.orbit-profile{right:3vw;width:14vw;min-width:130px;background:var(--frost);border-color:#8e8dff;padding:5px 10px 5px 5px}
+.orbit-profile-name{font-size:clamp(11px,1vw,16px)}.orbit-profile-role{font-size:clamp(8px,.72vw,12px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#collectionShortcut{display:flex;position:absolute;right:max(18vw,calc(3vw + 143px));pointer-events:auto;align-items:center;gap:.6em;padding:4px 15px;height:46px;color:#ffeab2;font-size:13px;line-height:1.2;text-align:left}
+#collectionShortcut img{height:28px}#collectionShortcut b{display:block;font-size:12px}
+.orbit-heading{top:7.5vh;width:54vw}.orbit-heading h1{font-size:clamp(20px,2.27vw,42px);letter-spacing:.09em;text-shadow:0 0 10px #3974e4}
+.orbit-heading-eyebrow{font:700 clamp(9px,.88vw,15px) 'Space Grotesk',sans-serif;color:#95f4ff;letter-spacing:.24em}
+.orbit-heading>p:not(.orbit-heading-eyebrow){color:#d3e4ff;font-size:clamp(11px,1.05vw,17px)}
+.orbit-heading-rule{width:21vw}
+.orbit-nav{left:calc(3vw + clamp(44px,4vw,58px));bottom:3vh}.orbit-nav-btn,.orbit-index{box-shadow:var(--bevel);border:1px solid #71bbff;background:var(--frost);border-radius:99px}
+.orbit-nav-btn{width:clamp(44px,4vw,58px);height:clamp(44px,4vw,58px)}.orbit-index{padding:9px 24px}
+.orbit-bottom{bottom:3.5vh}.orbit-shortcut{font-size:10px;color:#c1dbff}
+.orbit-hint{display:none}
+@keyframes bob{to{translate:0 -4%}}
+.planet-label{background:linear-gradient(158deg,#092863f7,#051236e8);border-radius:12px;border-color:#6eaaffbe;box-shadow:var(--bevel);width:clamp(112px,11vw,185px);max-width:none}
+.planet-label strong{font:700 clamp(9px,.85vw,14px) 'Space Grotesk',sans-serif;letter-spacing:.025em}
+.planet-label span{font-size:clamp(10px,.92vw,14px);color:#7cfcff}.planet-label:before{display:none}
+.has-selection:not(.is-entering) .orbit-hud,.has-selection:not(.is-entering) .orbit-hud .orbit-heading{opacity:1}
+.planet-panel{padding:clamp(17px,2vw,36px);max-height:75dvh;top:56%;right:6vw;width:min(42vw,610px);background:var(--frost);border-radius:30px;border-color:#91d2ff;box-shadow:var(--edge)}
+.panel-body{display:block}.panel-meta{margin-bottom:9px}.panel-meta #panelMeta,.selected-pill{display:none}
+.panel-meta-right{position:absolute;right:15px;top:15px}
+.panel-close{width:36px;height:36px;border-radius:50%;background:var(--frost);box-shadow:var(--bevel);font-size:24px}
+.planet-preview{min-height:0;height:clamp(64px,6.8vw,94px);width:clamp(64px,6.8vw,94px);float:left;margin:0 1em .4em 0;overflow:visible;background:none;border:none}
+.planet-title{font-size:clamp(18px,1.75vw,31px);letter-spacing:.045em;padding-right:20px}
+.planet-subdescription{clear:both;border-top:1px solid #76c9ff5c;padding:12px 0 0;margin-bottom:1em;font-size:clamp(13px,1.05vw,18px);color:#d2e9ff}
+.planet-eyebrow{padding-right:30px;line-height:1.5}.planet-description{font-size:14px}
+.sample-caption{text-transform:uppercase;text-align:center;font-size:12px;color:#6beaff;letter-spacing:.14em;font-weight:700}
+#wordSamples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 20px}
+#wordSamples button{display:flex;flex-direction:column;align-items:center;background:#041743bb;border-radius:20px;border:1px solid #4482ce;color:white;padding:8px 4px 10px;font-size:clamp(12px,1vw,20px);gap:2px}
+#wordSamples button:hover{box-shadow:var(--edge)}
+#wordSamples img{width:clamp(42px,4.2vw,80px);aspect-ratio:1;border-radius:50%;object-fit:cover}
+#wordSamples strong{font:500 clamp(17px,1.7vw,27px)/1.55 Arabic,serif}
+.panel-actions .enter-planet-btn{width:80%;margin:auto;min-height:48px;border-radius:50px;font:800 clamp(16px,1.5vw,24px) 'Space Grotesk',sans-serif;text-transform:uppercase;color:#fff;box-shadow:var(--edge);background:var(--power)}
+@media(max-aspect-ratio:11/10){
+ .planet-label{display:block;min-width:0;width:27vw;padding:4px 2px}
+ .planet-label strong{font-size:clamp(8px,2.1vw,13px)}
+ .orbit-heading{width:96%;top:12vh}.orbit-heading h1{font-size:clamp(17px,4.4vw,30px)}
+ .orbit-heading>p:not(.orbit-heading-eyebrow){margin:5px auto 0;font-size:clamp(10px,2.3vw,14px)}
+ .orbit-heading-rule{margin-top:6px}
+ .orbit-brand-sub,.orbit-shortcut,.orbit-profile-copy{display:none}
+ .orbit-profile{min-width:0;width:auto;padding:4px}.orbit-profile img{width:35px;height:35px}
+ #collectionShortcut{right:calc(3vw + 57px);padding:4px 11px;font-size:11px}
+ .planet-panel,.planet-panel.open{width:92vw;inset:auto 4vw 4vw;transform:none;max-height:54dvh;padding:17px}
+ .planet-preview{height:60px;width:60px}.planet-title{font-size:17px;margin-bottom:5px}
+ .planet-description{font-size:12px}.planet-subdescription{font-size:12px;margin-bottom:9px;padding-top:7px}
+ .sample-caption{font-size:10px}#wordSamples{gap:5px;margin:8px auto 12px}
+ #wordSamples strong{font-size:19px}.orbit-bottom{left:auto;right:4vw;transform:none}
+ .planet-panel.open .panel-actions .enter-planet-btn{min-height:40px}
+}
+@media(max-width:850px){
+ .passport-wrap:has(.mufro-account){max-height:none;overflow:visible;padding:0}
+ .brand-title.docked .brand-sub{display:none}
+ .brand-title.docked{left:50vw}.brand-tagline{margin-top:6px;font-size:9px}
+ .brand-word{font-size:clamp(34px,8vw,55px)}.orbit-brand-name{font-size:11px}
+ .role-name{font-size:11px}.steps{padding:8px;font-size:11px}.steps b{font-size:10px}
+ .role-card{min-height:44px}.passport-main{padding:11px 0}.passport-head{padding-bottom:11px}
+ .steps span{width:27px;height:27px}.gender-btn{font-size:11px}
+ .passport-subtitle{font-size:8px}.passport-card{padding:18px}.name-input,.gender-btn{min-height:36px}
+ .experience{overflow-y:auto}.experience-inner{padding-bottom:85px}
+ .landing-core{padding:12px;width:100%}
+ #exploreBtn{padding:.95em 1.48em;font-size:15px;min-width:207px}.landing-caption{letter-spacing:.21em}
+}
+@media(max-height:550px) and (orientation:landscape){.orbit-heading{top:4vh}.orbit-heading>p{display:none}.orbit-heading h1{font-size:16px}.orbit-brand-sub,.orbit-shortcut{display:none}.orbit-brand-name{font-size:11px}.planet-panel{top:52%}.planet-label{padding:3px;min-width:80px;width:14vw}.planet-label strong{font-size:8px}}
+@media(max-width:850px){.brand-stage .orbit-planet{width:45px;left:auto;right:0;bottom:0}.brand-title.docked{top:86px}.brand-tagline{letter-spacing:.19em}}
+@media(max-width:480px){.brand-stage .orbit-planet{display:none}.has-selection .planet-panel{bottom:8.8vh}.planet-panel .planet-subdescription{display:none}.sample-caption{clear:both;padding-top:8px}}
+@media(max-width:680px){.orbit-brand-sub{display:none}.orbit-profile-role{display:none}}
+.orbit-hud .orbit-heading{pointer-events:none}
+@media(max-width:365px){.orbit-bottom .orbit-index{padding:8px 6px;gap:3px}.orbit-nav .orbit-nav-btn{width:39px;height:39px}}

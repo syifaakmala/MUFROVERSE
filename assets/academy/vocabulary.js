@@ -709,251 +709,588 @@ window.MUFRO_WORDS={
    "img": "assets/vocabulary/food/candy.webp"
   }
  ],
+ "professions": [
+  {
+   "id": "doctor",
+   "ar": "طَبِيبٌ",
+   "idn": "Dokter",
+   "audio": "audio/vocabulary/professions/doctor.mp3",
+   "img": "assets/vocabulary/professions/doctor.webp"
+  },
+  {
+   "id": "nurse",
+   "ar": "مُمَرِّضَةٌ",
+   "idn": "Perawat",
+   "audio": "audio/vocabulary/professions/nurse.mp3",
+   "img": "assets/vocabulary/professions/nurse.webp"
+  },
+  {
+   "id": "police",
+   "ar": "شُرْطِيٌّ",
+   "idn": "Polisi",
+   "audio": "audio/vocabulary/professions/police.mp3",
+   "img": "assets/vocabulary/professions/police.webp"
+  },
+  {
+   "id": "farmer",
+   "ar": "فَلَّاحٌ",
+   "idn": "Petani",
+   "audio": "audio/vocabulary/professions/farmer.mp3",
+   "img": "assets/vocabulary/professions/farmer.webp"
+  },
+  {
+   "id": "cook",
+   "ar": "طَبَّاخٌ",
+   "idn": "Koki",
+   "audio": "audio/vocabulary/professions/cook.mp3",
+   "img": "assets/vocabulary/professions/cook.webp"
+  },
+  {
+   "id": "driver",
+   "ar": "سَائِقٌ",
+   "idn": "Sopir",
+   "audio": "audio/vocabulary/professions/driver.mp3",
+   "img": "assets/vocabulary/professions/driver.webp"
+  },
+  {
+   "id": "merchant",
+   "ar": "تَاجِرٌ",
+   "idn": "Pedagang",
+   "audio": "audio/vocabulary/professions/merchant.mp3",
+   "img": "assets/vocabulary/professions/merchant.webp"
+  },
+  {
+   "id": "tailor",
+   "ar": "خَيَّاطٌ",
+   "idn": "Penjahit",
+   "audio": "audio/vocabulary/professions/tailor.mp3",
+   "img": "assets/vocabulary/professions/tailor.webp"
+  },
+  {
+   "id": "barber",
+   "ar": "حَلَّاقٌ",
+   "idn": "Tukang cukur",
+   "audio": "audio/vocabulary/professions/barber.mp3",
+   "img": "assets/vocabulary/professions/barber.webp"
+  },
+  {
+   "id": "pilot",
+   "ar": "طَيَّارٌ",
+   "idn": "Pilot",
+   "audio": "audio/vocabulary/professions/pilot.mp3",
+   "img": "assets/vocabulary/professions/pilot.webp"
+  },
+  {
+   "id": "firefighter",
+   "ar": "رَجُلُ إِطْفَاءٍ",
+   "idn": "Pemadam kebakaran",
+   "audio": "audio/vocabulary/professions/firefighter.mp3",
+   "img": "assets/vocabulary/professions/firefighter.webp"
+  },
+  {
+   "id": "engineer",
+   "ar": "مُهَنْدِسٌ",
+   "idn": "Insinyur",
+   "audio": "audio/vocabulary/professions/engineer.mp3",
+   "img": "assets/vocabulary/professions/engineer.webp"
+  },
+  {
+   "id": "architect",
+   "ar": "مُهَنْدِسٌ مِعْمَارِيٌّ",
+   "idn": "Arsitek",
+   "audio": "audio/vocabulary/professions/architect.mp3",
+   "img": "assets/vocabulary/professions/architect.webp"
+  },
+  {
+   "id": "carpenter",
+   "ar": "نَجَّارٌ",
+   "idn": "Tukang kayu",
+   "audio": "audio/vocabulary/professions/carpenter.mp3",
+   "img": "assets/vocabulary/professions/carpenter.webp"
+  },
+  {
+   "id": "mechanic",
+   "ar": "مِيكَانِيكِيٌّ",
+   "idn": "Montir",
+   "audio": "audio/vocabulary/professions/mechanic.mp3",
+   "img": "assets/vocabulary/professions/mechanic.webp"
+  },
+  {
+   "id": "journalist",
+   "ar": "صَحَفِيٌّ",
+   "idn": "Wartawan",
+   "audio": "audio/vocabulary/professions/journalist.mp3",
+   "img": "assets/vocabulary/professions/journalist.webp"
+  },
+  {
+   "id": "photographer",
+   "ar": "مُصَوِّرٌ",
+   "idn": "Fotografer",
+   "audio": "audio/vocabulary/professions/photographer.mp3",
+   "img": "assets/vocabulary/professions/photographer.webp"
+  },
+  {
+   "id": "pharmacist",
+   "ar": "صَيْدَلِيٌّ",
+   "idn": "Apoteker",
+   "audio": "audio/vocabulary/professions/pharmacist.mp3",
+   "img": "assets/vocabulary/professions/pharmacist.webp"
+  },
+  {
+   "id": "lawyer",
+   "ar": "مُحَامٍ",
+   "idn": "Pengacara",
+   "audio": "audio/vocabulary/professions/lawyer.mp3",
+   "img": "assets/vocabulary/professions/lawyer.webp"
+  },
+  {
+   "id": "dentist",
+   "ar": "طَبِيبُ أَسْنَانٍ",
+   "idn": "Dokter gigi",
+   "audio": "audio/vocabulary/professions/dentist.mp3",
+   "img": "assets/vocabulary/professions/dentist.webp"
+  }
+ ],
+ "places": [
+  {
+   "id": "mosque",
+   "ar": "مَسْجِدٌ",
+   "idn": "Masjid",
+   "audio": "audio/vocabulary/places/mosque.mp3",
+   "img": "assets/vocabulary/places/mosque.webp"
+  },
+  {
+   "id": "market",
+   "ar": "سُوقٌ",
+   "idn": "Pasar",
+   "audio": "audio/vocabulary/places/market.mp3",
+   "img": "assets/vocabulary/places/market.webp"
+  },
+  {
+   "id": "hospital",
+   "ar": "مُسْتَشْفًى",
+   "idn": "Rumah sakit",
+   "audio": "audio/vocabulary/places/hospital.mp3",
+   "img": "assets/vocabulary/places/hospital.webp"
+  },
+  {
+   "id": "park",
+   "ar": "حَدِيقَةٌ",
+   "idn": "Taman",
+   "audio": "audio/vocabulary/places/park.mp3",
+   "img": "assets/vocabulary/places/park.webp"
+  },
+  {
+   "id": "library",
+   "ar": "مَكْتَبَةٌ",
+   "idn": "Perpustakaan",
+   "audio": "audio/vocabulary/places/library.mp3",
+   "img": "assets/vocabulary/places/library.webp"
+  },
+  {
+   "id": "airport",
+   "ar": "مَطَارٌ",
+   "idn": "Bandara",
+   "audio": "audio/vocabulary/places/airport.mp3",
+   "img": "assets/vocabulary/places/airport.webp"
+  },
+  {
+   "id": "station",
+   "ar": "مَحَطَّةٌ",
+   "idn": "Stasiun",
+   "audio": "audio/vocabulary/places/station.mp3",
+   "img": "assets/vocabulary/places/station.webp"
+  },
+  {
+   "id": "restaurant",
+   "ar": "مَطْعَمٌ",
+   "idn": "Restoran",
+   "audio": "audio/vocabulary/places/restaurant.mp3",
+   "img": "assets/vocabulary/places/restaurant.webp"
+  },
+  {
+   "id": "hotel",
+   "ar": "فُنْدُقٌ",
+   "idn": "Hotel",
+   "audio": "audio/vocabulary/places/hotel.mp3",
+   "img": "assets/vocabulary/places/hotel.webp"
+  },
+  {
+   "id": "museum",
+   "ar": "مَتْحَفٌ",
+   "idn": "Museum",
+   "audio": "audio/vocabulary/places/museum.mp3",
+   "img": "assets/vocabulary/places/museum.webp"
+  },
+  {
+   "id": "bus-terminal",
+   "ar": "مَحَطَّةُ الْحَافِلَاتِ",
+   "idn": "Terminal bus",
+   "audio": "audio/vocabulary/places/bus-terminal.mp3",
+   "img": "assets/vocabulary/places/bus-terminal.webp"
+  },
+  {
+   "id": "post-office",
+   "ar": "مَكْتَبُ الْبَرِيدِ",
+   "idn": "Kantor pos",
+   "audio": "audio/vocabulary/places/post-office.mp3",
+   "img": "assets/vocabulary/places/post-office.webp"
+  },
+  {
+   "id": "police-station",
+   "ar": "مَرْكَزُ الشُّرْطَةِ",
+   "idn": "Kantor polisi",
+   "audio": "audio/vocabulary/places/police-station.mp3",
+   "img": "assets/vocabulary/places/police-station.webp"
+  },
+  {
+   "id": "bank",
+   "ar": "بَنْكٌ",
+   "idn": "Bank",
+   "audio": "audio/vocabulary/places/bank.mp3",
+   "img": "assets/vocabulary/places/bank.webp"
+  },
+  {
+   "id": "zoo",
+   "ar": "حَدِيقَةُ الْحَيَوَانَاتِ",
+   "idn": "Kebun binatang",
+   "audio": "audio/vocabulary/places/zoo.mp3",
+   "img": "assets/vocabulary/places/zoo.webp"
+  },
+  {
+   "id": "pool",
+   "ar": "مَسْبَحٌ",
+   "idn": "Kolam renang",
+   "audio": "audio/vocabulary/places/pool.mp3",
+   "img": "assets/vocabulary/places/pool.webp"
+  },
+  {
+   "id": "stadium",
+   "ar": "مَلْعَبٌ",
+   "idn": "Stadion",
+   "audio": "audio/vocabulary/places/stadium.mp3",
+   "img": "assets/vocabulary/places/stadium.webp"
+  },
+  {
+   "id": "pharmacy",
+   "ar": "صَيْدَلِيَّةٌ",
+   "idn": "Apotek",
+   "audio": "audio/vocabulary/places/pharmacy.mp3",
+   "img": "assets/vocabulary/places/pharmacy.webp"
+  },
+  {
+   "id": "mall",
+   "ar": "مَرْكَزٌ تِجَارِيٌّ",
+   "idn": "Pusat perbelanjaan",
+   "audio": "audio/vocabulary/places/mall.mp3",
+   "img": "assets/vocabulary/places/mall.webp"
+  },
+  {
+   "id": "cinema",
+   "ar": "سِينَمَا",
+   "idn": "Bioskop",
+   "audio": "audio/vocabulary/places/cinema.mp3",
+   "img": "assets/vocabulary/places/cinema.webp"
+  }
+ ],
  "time-days": [
   {
-   "id": "hour-0",
-   "ar": "مُنْتَصَفُ اللَّيْلِ",
-   "idn": "Pukul 00.00 (tengah malam)",
-   "audio": "audio/vocabulary/time-days/hour-0.mp3",
-   "img": "assets/vocabulary/time-days/hour-0.webp"
+   "id": "merah",
+   "ar": "أَحْمَرُ",
+   "idn": "Merah",
+   "audio": "audio/vocabulary/colors/merah.mp3",
+   "img": "assets/vocabulary/colors/merah.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-1",
-   "ar": "السَّاعَةُ الْوَاحِدَةُ صَبَاحًا",
-   "idn": "Pukul 01.00 (1 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-1.mp3",
-   "img": "assets/vocabulary/time-days/hour-1.webp"
+   "id": "biru",
+   "ar": "أَزْرَقُ",
+   "idn": "Biru",
+   "audio": "audio/vocabulary/colors/biru.mp3",
+   "img": "assets/vocabulary/colors/biru.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-2",
-   "ar": "السَّاعَةُ الثَّانِيَةُ صَبَاحًا",
-   "idn": "Pukul 02.00 (2 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-2.mp3",
-   "img": "assets/vocabulary/time-days/hour-2.webp"
+   "id": "hijau",
+   "ar": "أَخْضَرُ",
+   "idn": "Hijau",
+   "audio": "audio/vocabulary/colors/hijau.mp3",
+   "img": "assets/vocabulary/colors/hijau.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-3",
-   "ar": "السَّاعَةُ الثَّالِثَةُ صَبَاحًا",
-   "idn": "Pukul 03.00 (3 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-3.mp3",
-   "img": "assets/vocabulary/time-days/hour-3.webp"
+   "id": "kuning",
+   "ar": "أَصْفَرُ",
+   "idn": "Kuning",
+   "audio": "audio/vocabulary/colors/kuning.mp3",
+   "img": "assets/vocabulary/colors/kuning.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-4",
-   "ar": "السَّاعَةُ الرَّابِعَةُ صَبَاحًا",
-   "idn": "Pukul 04.00 (4 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-4.mp3",
-   "img": "assets/vocabulary/time-days/hour-4.webp"
+   "id": "hitam",
+   "ar": "أَسْوَدُ",
+   "idn": "Hitam",
+   "audio": "audio/vocabulary/colors/hitam.mp3",
+   "img": "assets/vocabulary/colors/hitam.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-5",
-   "ar": "السَّاعَةُ الْخَامِسَةُ صَبَاحًا",
-   "idn": "Pukul 05.00 (5 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-5.mp3",
-   "img": "assets/vocabulary/time-days/hour-5.webp"
+   "id": "putih",
+   "ar": "أَبْيَضُ",
+   "idn": "Putih",
+   "audio": "audio/vocabulary/colors/putih.mp3",
+   "img": "assets/vocabulary/colors/putih.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-6",
-   "ar": "السَّاعَةُ السَّادِسَةُ صَبَاحًا",
-   "idn": "Pukul 06.00 (6 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-6.mp3",
-   "img": "assets/vocabulary/time-days/hour-6.webp"
+   "id": "cokelat",
+   "ar": "بُنِّيٌّ",
+   "idn": "Cokelat",
+   "audio": "audio/vocabulary/colors/cokelat.mp3",
+   "img": "assets/vocabulary/colors/cokelat.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-7",
-   "ar": "السَّاعَةُ السَّابِعَةُ صَبَاحًا",
-   "idn": "Pukul 07.00 (7 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-7.mp3",
-   "img": "assets/vocabulary/time-days/hour-7.webp"
+   "id": "oranye",
+   "ar": "بُرْتُقَالِيٌّ",
+   "idn": "Oranye",
+   "audio": "audio/vocabulary/colors/oranye.mp3",
+   "img": "assets/vocabulary/colors/oranye.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-8",
-   "ar": "السَّاعَةُ الثَّامِنَةُ صَبَاحًا",
-   "idn": "Pukul 08.00 (8 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-8.mp3",
-   "img": "assets/vocabulary/time-days/hour-8.webp"
+   "id": "ungu",
+   "ar": "بَنَفْسَجِيٌّ",
+   "idn": "Ungu",
+   "audio": "audio/vocabulary/colors/ungu.mp3",
+   "img": "assets/vocabulary/colors/ungu.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-9",
-   "ar": "السَّاعَةُ التَّاسِعَةُ صَبَاحًا",
-   "idn": "Pukul 09.00 (9 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-9.mp3",
-   "img": "assets/vocabulary/time-days/hour-9.webp"
+   "id": "pink",
+   "ar": "وَرْدِيٌّ",
+   "idn": "Merah muda",
+   "audio": "audio/vocabulary/colors/pink.mp3",
+   "img": "assets/vocabulary/colors/pink.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-10",
-   "ar": "السَّاعَةُ الْعَاشِرَةُ صَبَاحًا",
-   "idn": "Pukul 10.00 (10 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-10.mp3",
-   "img": "assets/vocabulary/time-days/hour-10.webp"
+   "id": "abu_abu",
+   "ar": "رَمَادِيٌّ",
+   "idn": "Abu-abu",
+   "audio": "audio/vocabulary/colors/abu_abu.mp3",
+   "img": "assets/vocabulary/colors/abu_abu.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-11",
-   "ar": "السَّاعَةُ الْحَادِيَةَ عَشْرَةَ صَبَاحًا",
-   "idn": "Pukul 11.00 (11 pagi)",
-   "audio": "audio/vocabulary/time-days/hour-11.mp3",
-   "img": "assets/vocabulary/time-days/hour-11.webp"
+   "id": "emas",
+   "ar": "ذَهَبِيٌّ",
+   "idn": "Emas",
+   "audio": "audio/vocabulary/colors/emas.mp3",
+   "img": "assets/vocabulary/colors/emas.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-12",
-   "ar": "السَّاعَةُ الثَّانِيَةَ عَشْرَةَ ظُهْرًا",
-   "idn": "Pukul 12.00 (12 siang)",
-   "audio": "audio/vocabulary/time-days/hour-12.mp3",
-   "img": "assets/vocabulary/time-days/hour-12.webp"
+   "id": "perak",
+   "ar": "فِضِّيٌّ",
+   "idn": "Perak",
+   "audio": "audio/vocabulary/colors/perak.mp3",
+   "img": "assets/vocabulary/colors/perak.webp",
+   "group": "colors"
   },
   {
-   "id": "hour-13",
-   "ar": "السَّاعَةُ الْوَاحِدَةُ بَعْدَ الظُّهْرِ",
-   "idn": "Pukul 13.00 (1 siang)",
-   "audio": "audio/vocabulary/time-days/hour-13.mp3",
-   "img": "assets/vocabulary/time-days/hour-13.webp"
-  },
-  {
-   "id": "hour-14",
-   "ar": "السَّاعَةُ الثَّانِيَةُ بَعْدَ الظُّهْرِ",
-   "idn": "Pukul 14.00 (2 siang)",
-   "audio": "audio/vocabulary/time-days/hour-14.mp3",
-   "img": "assets/vocabulary/time-days/hour-14.webp"
-  },
-  {
-   "id": "hour-15",
-   "ar": "السَّاعَةُ الثَّالِثَةُ بَعْدَ الظُّهْرِ",
-   "idn": "Pukul 15.00 (3 siang)",
-   "audio": "audio/vocabulary/time-days/hour-15.mp3",
-   "img": "assets/vocabulary/time-days/hour-15.webp"
-  },
-  {
-   "id": "hour-16",
-   "ar": "السَّاعَةُ الرَّابِعَةُ مَسَاءً",
-   "idn": "Pukul 16.00 (4 malam)",
-   "audio": "audio/vocabulary/time-days/hour-16.mp3",
-   "img": "assets/vocabulary/time-days/hour-16.webp"
-  },
-  {
-   "id": "hour-17",
-   "ar": "السَّاعَةُ الْخَامِسَةُ مَسَاءً",
-   "idn": "Pukul 17.00 (5 malam)",
-   "audio": "audio/vocabulary/time-days/hour-17.mp3",
-   "img": "assets/vocabulary/time-days/hour-17.webp"
-  },
-  {
-   "id": "hour-18",
-   "ar": "السَّاعَةُ السَّادِسَةُ مَسَاءً",
-   "idn": "Pukul 18.00 (6 malam)",
-   "audio": "audio/vocabulary/time-days/hour-18.mp3",
-   "img": "assets/vocabulary/time-days/hour-18.webp"
-  },
-  {
-   "id": "hour-19",
-   "ar": "السَّاعَةُ السَّابِعَةُ مَسَاءً",
-   "idn": "Pukul 19.00 (7 malam)",
-   "audio": "audio/vocabulary/time-days/hour-19.mp3",
-   "img": "assets/vocabulary/time-days/hour-19.webp"
-  },
-  {
-   "id": "hour-20",
-   "ar": "السَّاعَةُ الثَّامِنَةُ مَسَاءً",
-   "idn": "Pukul 20.00 (8 malam)",
-   "audio": "audio/vocabulary/time-days/hour-20.mp3",
-   "img": "assets/vocabulary/time-days/hour-20.webp"
-  },
-  {
-   "id": "hour-21",
-   "ar": "السَّاعَةُ التَّاسِعَةُ مَسَاءً",
-   "idn": "Pukul 21.00 (9 malam)",
-   "audio": "audio/vocabulary/time-days/hour-21.mp3",
-   "img": "assets/vocabulary/time-days/hour-21.webp"
-  },
-  {
-   "id": "hour-22",
-   "ar": "السَّاعَةُ الْعَاشِرَةُ مَسَاءً",
-   "idn": "Pukul 22.00 (10 malam)",
-   "audio": "audio/vocabulary/time-days/hour-22.mp3",
-   "img": "assets/vocabulary/time-days/hour-22.webp"
-  },
-  {
-   "id": "hour-23",
-   "ar": "السَّاعَةُ الْحَادِيَةَ عَشْرَةَ مَسَاءً",
-   "idn": "Pukul 23.00 (11 malam)",
-   "audio": "audio/vocabulary/time-days/hour-23.mp3",
-   "img": "assets/vocabulary/time-days/hour-23.webp"
-  },
-  {
-   "id": "day-sunday",
-   "ar": "يَوْمُ الْأَحَدِ",
-   "idn": "Minggu",
-   "audio": "audio/vocabulary/time-days/day-sunday.mp3",
-   "img": "assets/vocabulary/time-days/day-sunday.webp"
-  },
-  {
-   "id": "day-monday",
-   "ar": "يَوْمُ الْإِثْنَيْنِ",
-   "idn": "Senin",
-   "audio": "audio/vocabulary/time-days/day-monday.mp3",
-   "img": "assets/vocabulary/time-days/day-monday.webp"
-  },
-  {
-   "id": "day-tuesday",
-   "ar": "يَوْمُ الثُّلَاثَاءِ",
-   "idn": "Selasa",
-   "audio": "audio/vocabulary/time-days/day-tuesday.mp3",
-   "img": "assets/vocabulary/time-days/day-tuesday.webp"
-  },
-  {
-   "id": "day-wednesday",
-   "ar": "يَوْمُ الْأَرْبِعَاءِ",
-   "idn": "Rabu",
-   "audio": "audio/vocabulary/time-days/day-wednesday.mp3",
-   "img": "assets/vocabulary/time-days/day-wednesday.webp"
-  },
-  {
-   "id": "day-thursday",
-   "ar": "يَوْمُ الْخَمِيسِ",
-   "idn": "Kamis",
-   "audio": "audio/vocabulary/time-days/day-thursday.mp3",
-   "img": "assets/vocabulary/time-days/day-thursday.webp"
-  },
-  {
-   "id": "day-friday",
-   "ar": "يَوْمُ الْجُمُعَةِ",
-   "idn": "Jumat",
-   "audio": "audio/vocabulary/time-days/day-friday.mp3",
-   "img": "assets/vocabulary/time-days/day-friday.webp"
-  },
-  {
-   "id": "day-saturday",
-   "ar": "يَوْمُ السَّبْتِ",
-   "idn": "Sabtu",
-   "audio": "audio/vocabulary/time-days/day-saturday.mp3",
-   "img": "assets/vocabulary/time-days/day-saturday.webp"
-  },
-  {
-   "id": "morning",
+   "id": "pagi",
    "ar": "صَبَاحًا",
    "idn": "Pagi",
    "audio": "audio/vocabulary/time-days/morning.mp3",
-   "img": "assets/vocabulary/time-days/morning.webp"
+   "img": "assets/vocabulary/time-days/morning.webp",
+   "group": "time"
   },
   {
-   "id": "noon",
+   "id": "siang",
    "ar": "ظُهْرًا",
    "idn": "Siang",
    "audio": "audio/vocabulary/time-days/noon.mp3",
-   "img": "assets/vocabulary/time-days/noon.webp"
+   "img": "assets/vocabulary/time-days/noon.webp",
+   "group": "time"
   },
   {
-   "id": "afternoon",
+   "id": "sore",
    "ar": "عَصْرًا",
    "idn": "Sore",
    "audio": "audio/vocabulary/time-days/afternoon.mp3",
-   "img": "assets/vocabulary/time-days/afternoon.webp"
+   "img": "assets/vocabulary/time-days/afternoon.webp",
+   "group": "time"
   },
   {
-   "id": "night",
+   "id": "malam",
    "ar": "لَيْلًا",
    "idn": "Malam",
    "audio": "audio/vocabulary/time-days/night.mp3",
-   "img": "assets/vocabulary/time-days/night.webp"
+   "img": "assets/vocabulary/time-days/night.webp",
+   "group": "time"
+  }
+ ],
+ "seasons-days": [
+  {
+   "id": "musim_semi",
+   "ar": "الرَّبِيعُ",
+   "idn": "Musim semi",
+   "audio": "audio/vocabulary/seasons/musim_semi.mp3",
+   "img": "assets/vocabulary/seasons/musim_semi.webp",
+   "group": "seasons"
+  },
+  {
+   "id": "musim_panas",
+   "ar": "الصَّيْفُ",
+   "idn": "Musim panas",
+   "audio": "audio/vocabulary/seasons/musim_panas.mp3",
+   "img": "assets/vocabulary/seasons/musim_panas.webp",
+   "group": "seasons"
+  },
+  {
+   "id": "musim_gugur",
+   "ar": "الخَرِيفُ",
+   "idn": "Musim gugur",
+   "audio": "audio/vocabulary/seasons/musim_gugur.mp3",
+   "img": "assets/vocabulary/seasons/musim_gugur.webp",
+   "group": "seasons"
+  },
+  {
+   "id": "musim_dingin",
+   "ar": "الشِّتَاءُ",
+   "idn": "Musim dingin",
+   "audio": "audio/vocabulary/seasons/musim_dingin.mp3",
+   "img": "assets/vocabulary/seasons/musim_dingin.webp",
+   "group": "seasons"
+  },
+  {
+   "id": "day-monday",
+   "ar": "الِاثْنَيْنِ",
+   "idn": "Senin",
+   "audio": "audio/vocabulary/days/day-monday.mp3",
+   "img": "assets/vocabulary/days/day-monday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-tuesday",
+   "ar": "الثُّلَاثَاءُ",
+   "idn": "Selasa",
+   "audio": "audio/vocabulary/days/day-tuesday.mp3",
+   "img": "assets/vocabulary/days/day-tuesday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-wednesday",
+   "ar": "الْأَرْبِعَاءُ",
+   "idn": "Rabu",
+   "audio": "audio/vocabulary/days/day-wednesday.mp3",
+   "img": "assets/vocabulary/days/day-wednesday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-thursday",
+   "ar": "الْخَمِيسُ",
+   "idn": "Kamis",
+   "audio": "audio/vocabulary/days/day-thursday.mp3",
+   "img": "assets/vocabulary/days/day-thursday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-friday",
+   "ar": "الْجُمُعَةُ",
+   "idn": "Jumat",
+   "audio": "audio/vocabulary/days/day-friday.mp3",
+   "img": "assets/vocabulary/days/day-friday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-saturday",
+   "ar": "السَّبْتُ",
+   "idn": "Sabtu",
+   "audio": "audio/vocabulary/days/day-saturday.mp3",
+   "img": "assets/vocabulary/days/day-saturday.webp",
+   "group": "days"
+  },
+  {
+   "id": "day-sunday",
+   "ar": "الْأَحَدُ",
+   "idn": "Minggu",
+   "audio": "audio/vocabulary/days/day-sunday.mp3",
+   "img": "assets/vocabulary/days/day-sunday.webp",
+   "group": "days"
+  },
+  {
+   "id": "cerah",
+   "ar": "مُشْمِسٌ",
+   "idn": "Cerah",
+   "audio": "audio/vocabulary/weather/cerah.mp3",
+   "img": "assets/vocabulary/weather/cerah.webp",
+   "group": "weather"
+  },
+  {
+   "id": "hujan",
+   "ar": "مُمْطِرٌ",
+   "idn": "Hujan",
+   "audio": "audio/vocabulary/weather/hujan.mp3",
+   "img": "assets/vocabulary/weather/hujan.webp",
+   "group": "weather"
+  },
+  {
+   "id": "berawan",
+   "ar": "غَائِمٌ",
+   "idn": "Berawan",
+   "audio": "audio/vocabulary/weather/berawan.mp3",
+   "img": "assets/vocabulary/weather/berawan.webp",
+   "group": "weather"
+  },
+  {
+   "id": "berangin_kencang",
+   "ar": "عَاصِفٌ",
+   "idn": "Berangin kencang",
+   "audio": "audio/vocabulary/weather/berangin_kencang.mp3",
+   "img": "assets/vocabulary/weather/berangin_kencang.webp",
+   "group": "weather"
+  },
+  {
+   "id": "bersalju",
+   "ar": "مُثْلِجٌ",
+   "idn": "Bersalju",
+   "audio": "audio/vocabulary/weather/bersalju.mp3",
+   "img": "assets/vocabulary/weather/bersalju.webp",
+   "group": "weather"
+  },
+  {
+   "id": "badai_petir",
+   "ar": "عَاصِفٌ رَعْدِيٌّ",
+   "idn": "Badai petir",
+   "audio": "audio/vocabulary/weather/badai_petir.mp3",
+   "img": "assets/vocabulary/weather/badai_petir.webp",
+   "group": "weather"
+  },
+  {
+   "id": "panas",
+   "ar": "حَارٌّ",
+   "idn": "Panas",
+   "audio": "audio/vocabulary/weather/panas.mp3",
+   "img": "assets/vocabulary/weather/panas.webp",
+   "group": "weather"
+  },
+  {
+   "id": "dingin",
+   "ar": "بَارِدٌ",
+   "idn": "Dingin",
+   "audio": "audio/vocabulary/weather/dingin.mp3",
+   "img": "assets/vocabulary/weather/dingin.webp",
+   "group": "weather"
+  },
+  {
+   "id": "berkabut",
+   "ar": "ضَبَابِيٌّ",
+   "idn": "Berkabut",
+   "audio": "audio/vocabulary/weather/berkabut.mp3",
+   "img": "assets/vocabulary/weather/berkabut.webp",
+   "group": "weather"
   }
  ],
  "numbers": [
@@ -1306,290 +1643,478 @@ window.MUFRO_WORDS={
    "idn": "Lima puluh",
    "audio": "audio/vocabulary/numbers/number-50.mp3",
    "img": "assets/vocabulary/numbers/number-50.webp"
-  }
- ],
- "professions": [
-  {
-   "id": "doctor",
-   "ar": "طَبِيبٌ",
-   "idn": "Dokter",
-   "audio": "audio/vocabulary/professions/doctor.mp3",
-   "img": "assets/vocabulary/professions/doctor.webp"
   },
   {
-   "id": "nurse",
-   "ar": "مُمَرِّضَةٌ",
-   "idn": "Perawat",
-   "audio": "audio/vocabulary/professions/nurse.mp3",
-   "img": "assets/vocabulary/professions/nurse.webp"
+   "id": "number-51",
+   "ar": "وَاحِدٌ وَخَمْسُونَ",
+   "idn": "Lima puluh satu",
+   "audio": "audio/vocabulary/numbers/number-51.mp3",
+   "img": "assets/vocabulary/numbers/number-51.webp",
+   "group": "numbers"
   },
   {
-   "id": "police",
-   "ar": "شُرْطِيٌّ",
-   "idn": "Polisi",
-   "audio": "audio/vocabulary/professions/police.mp3",
-   "img": "assets/vocabulary/professions/police.webp"
+   "id": "number-52",
+   "ar": "اِثْنَانِ وَخَمْسُونَ",
+   "idn": "Lima puluh dua",
+   "audio": "audio/vocabulary/numbers/number-52.mp3",
+   "img": "assets/vocabulary/numbers/number-52.webp",
+   "group": "numbers"
   },
   {
-   "id": "farmer",
-   "ar": "فَلَّاحٌ",
-   "idn": "Petani",
-   "audio": "audio/vocabulary/professions/farmer.mp3",
-   "img": "assets/vocabulary/professions/farmer.webp"
+   "id": "number-53",
+   "ar": "ثَلَاثَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh tiga",
+   "audio": "audio/vocabulary/numbers/number-53.mp3",
+   "img": "assets/vocabulary/numbers/number-53.webp",
+   "group": "numbers"
   },
   {
-   "id": "cook",
-   "ar": "طَبَّاخٌ",
-   "idn": "Koki",
-   "audio": "audio/vocabulary/professions/cook.mp3",
-   "img": "assets/vocabulary/professions/cook.webp"
+   "id": "number-54",
+   "ar": "أَرْبَعَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh empat",
+   "audio": "audio/vocabulary/numbers/number-54.mp3",
+   "img": "assets/vocabulary/numbers/number-54.webp",
+   "group": "numbers"
   },
   {
-   "id": "driver",
-   "ar": "سَائِقٌ",
-   "idn": "Sopir",
-   "audio": "audio/vocabulary/professions/driver.mp3",
-   "img": "assets/vocabulary/professions/driver.webp"
+   "id": "number-55",
+   "ar": "خَمْسَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh lima",
+   "audio": "audio/vocabulary/numbers/number-55.mp3",
+   "img": "assets/vocabulary/numbers/number-55.webp",
+   "group": "numbers"
   },
   {
-   "id": "merchant",
-   "ar": "تَاجِرٌ",
-   "idn": "Pedagang",
-   "audio": "audio/vocabulary/professions/merchant.mp3",
-   "img": "assets/vocabulary/professions/merchant.webp"
+   "id": "number-56",
+   "ar": "سِتَّةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh enam",
+   "audio": "audio/vocabulary/numbers/number-56.mp3",
+   "img": "assets/vocabulary/numbers/number-56.webp",
+   "group": "numbers"
   },
   {
-   "id": "tailor",
-   "ar": "خَيَّاطٌ",
-   "idn": "Penjahit",
-   "audio": "audio/vocabulary/professions/tailor.mp3",
-   "img": "assets/vocabulary/professions/tailor.webp"
+   "id": "number-57",
+   "ar": "سَبْعَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh tujuh",
+   "audio": "audio/vocabulary/numbers/number-57.mp3",
+   "img": "assets/vocabulary/numbers/number-57.webp",
+   "group": "numbers"
   },
   {
-   "id": "barber",
-   "ar": "حَلَّاقٌ",
-   "idn": "Tukang cukur",
-   "audio": "audio/vocabulary/professions/barber.mp3",
-   "img": "assets/vocabulary/professions/barber.webp"
+   "id": "number-58",
+   "ar": "ثَمَانِيَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh delapan",
+   "audio": "audio/vocabulary/numbers/number-58.mp3",
+   "img": "assets/vocabulary/numbers/number-58.webp",
+   "group": "numbers"
   },
   {
-   "id": "pilot",
-   "ar": "طَيَّارٌ",
-   "idn": "Pilot",
-   "audio": "audio/vocabulary/professions/pilot.mp3",
-   "img": "assets/vocabulary/professions/pilot.webp"
+   "id": "number-59",
+   "ar": "تِسْعَةٌ وَخَمْسُونَ",
+   "idn": "Lima puluh sembilan",
+   "audio": "audio/vocabulary/numbers/number-59.mp3",
+   "img": "assets/vocabulary/numbers/number-59.webp",
+   "group": "numbers"
   },
   {
-   "id": "firefighter",
-   "ar": "رَجُلُ إِطْفَاءٍ",
-   "idn": "Pemadam kebakaran",
-   "audio": "audio/vocabulary/professions/firefighter.mp3",
-   "img": "assets/vocabulary/professions/firefighter.webp"
+   "id": "number-60",
+   "ar": "سِتُّونَ",
+   "idn": "Enam puluh",
+   "audio": "audio/vocabulary/numbers/number-60.mp3",
+   "img": "assets/vocabulary/numbers/number-60.webp",
+   "group": "numbers"
   },
   {
-   "id": "engineer",
-   "ar": "مُهَنْدِسٌ",
-   "idn": "Insinyur",
-   "audio": "audio/vocabulary/professions/engineer.mp3",
-   "img": "assets/vocabulary/professions/engineer.webp"
+   "id": "number-61",
+   "ar": "وَاحِدٌ وَسِتُّونَ",
+   "idn": "Enam puluh satu",
+   "audio": "audio/vocabulary/numbers/number-61.mp3",
+   "img": "assets/vocabulary/numbers/number-61.webp",
+   "group": "numbers"
   },
   {
-   "id": "architect",
-   "ar": "مُهَنْدِسٌ مِعْمَارِيٌّ",
-   "idn": "Arsitek",
-   "audio": "audio/vocabulary/professions/architect.mp3",
-   "img": "assets/vocabulary/professions/architect.webp"
+   "id": "number-62",
+   "ar": "اِثْنَانِ وَسِتُّونَ",
+   "idn": "Enam puluh dua",
+   "audio": "audio/vocabulary/numbers/number-62.mp3",
+   "img": "assets/vocabulary/numbers/number-62.webp",
+   "group": "numbers"
   },
   {
-   "id": "carpenter",
-   "ar": "نَجَّارٌ",
-   "idn": "Tukang kayu",
-   "audio": "audio/vocabulary/professions/carpenter.mp3",
-   "img": "assets/vocabulary/professions/carpenter.webp"
+   "id": "number-63",
+   "ar": "ثَلَاثَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh tiga",
+   "audio": "audio/vocabulary/numbers/number-63.mp3",
+   "img": "assets/vocabulary/numbers/number-63.webp",
+   "group": "numbers"
   },
   {
-   "id": "mechanic",
-   "ar": "مِيكَانِيكِيٌّ",
-   "idn": "Montir",
-   "audio": "audio/vocabulary/professions/mechanic.mp3",
-   "img": "assets/vocabulary/professions/mechanic.webp"
+   "id": "number-64",
+   "ar": "أَرْبَعَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh empat",
+   "audio": "audio/vocabulary/numbers/number-64.mp3",
+   "img": "assets/vocabulary/numbers/number-64.webp",
+   "group": "numbers"
   },
   {
-   "id": "journalist",
-   "ar": "صَحَفِيٌّ",
-   "idn": "Wartawan",
-   "audio": "audio/vocabulary/professions/journalist.mp3",
-   "img": "assets/vocabulary/professions/journalist.webp"
+   "id": "number-65",
+   "ar": "خَمْسَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh lima",
+   "audio": "audio/vocabulary/numbers/number-65.mp3",
+   "img": "assets/vocabulary/numbers/number-65.webp",
+   "group": "numbers"
   },
   {
-   "id": "photographer",
-   "ar": "مُصَوِّرٌ",
-   "idn": "Fotografer",
-   "audio": "audio/vocabulary/professions/photographer.mp3",
-   "img": "assets/vocabulary/professions/photographer.webp"
+   "id": "number-66",
+   "ar": "سِتَّةٌ وَسِتُّونَ",
+   "idn": "Enam puluh enam",
+   "audio": "audio/vocabulary/numbers/number-66.mp3",
+   "img": "assets/vocabulary/numbers/number-66.webp",
+   "group": "numbers"
   },
   {
-   "id": "pharmacist",
-   "ar": "صَيْدَلِيٌّ",
-   "idn": "Apoteker",
-   "audio": "audio/vocabulary/professions/pharmacist.mp3",
-   "img": "assets/vocabulary/professions/pharmacist.webp"
+   "id": "number-67",
+   "ar": "سَبْعَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh tujuh",
+   "audio": "audio/vocabulary/numbers/number-67.mp3",
+   "img": "assets/vocabulary/numbers/number-67.webp",
+   "group": "numbers"
   },
   {
-   "id": "lawyer",
-   "ar": "مُحَامٍ",
-   "idn": "Pengacara",
-   "audio": "audio/vocabulary/professions/lawyer.mp3",
-   "img": "assets/vocabulary/professions/lawyer.webp"
+   "id": "number-68",
+   "ar": "ثَمَانِيَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh delapan",
+   "audio": "audio/vocabulary/numbers/number-68.mp3",
+   "img": "assets/vocabulary/numbers/number-68.webp",
+   "group": "numbers"
   },
   {
-   "id": "dentist",
-   "ar": "طَبِيبُ أَسْنَانٍ",
-   "idn": "Dokter gigi",
-   "audio": "audio/vocabulary/professions/dentist.mp3",
-   "img": "assets/vocabulary/professions/dentist.webp"
-  }
- ],
- "places": [
-  {
-   "id": "mosque",
-   "ar": "مَسْجِدٌ",
-   "idn": "Masjid",
-   "audio": "audio/vocabulary/places/mosque.mp3",
-   "img": "assets/vocabulary/places/mosque.webp"
+   "id": "number-69",
+   "ar": "تِسْعَةٌ وَسِتُّونَ",
+   "idn": "Enam puluh sembilan",
+   "audio": "audio/vocabulary/numbers/number-69.mp3",
+   "img": "assets/vocabulary/numbers/number-69.webp",
+   "group": "numbers"
   },
   {
-   "id": "market",
-   "ar": "سُوقٌ",
-   "idn": "Pasar",
-   "audio": "audio/vocabulary/places/market.mp3",
-   "img": "assets/vocabulary/places/market.webp"
+   "id": "number-70",
+   "ar": "سَبْعُونَ",
+   "idn": "Tujuh puluh",
+   "audio": "audio/vocabulary/numbers/number-70.mp3",
+   "img": "assets/vocabulary/numbers/number-70.webp",
+   "group": "numbers"
   },
   {
-   "id": "hospital",
-   "ar": "مُسْتَشْفًى",
-   "idn": "Rumah sakit",
-   "audio": "audio/vocabulary/places/hospital.mp3",
-   "img": "assets/vocabulary/places/hospital.webp"
+   "id": "number-71",
+   "ar": "وَاحِدٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh satu",
+   "audio": "audio/vocabulary/numbers/number-71.mp3",
+   "img": "assets/vocabulary/numbers/number-71.webp",
+   "group": "numbers"
   },
   {
-   "id": "park",
-   "ar": "حَدِيقَةٌ",
-   "idn": "Taman",
-   "audio": "audio/vocabulary/places/park.mp3",
-   "img": "assets/vocabulary/places/park.webp"
+   "id": "number-72",
+   "ar": "اِثْنَانِ وَسَبْعُونَ",
+   "idn": "Tujuh puluh dua",
+   "audio": "audio/vocabulary/numbers/number-72.mp3",
+   "img": "assets/vocabulary/numbers/number-72.webp",
+   "group": "numbers"
   },
   {
-   "id": "library",
-   "ar": "مَكْتَبَةٌ",
-   "idn": "Perpustakaan",
-   "audio": "audio/vocabulary/places/library.mp3",
-   "img": "assets/vocabulary/places/library.webp"
+   "id": "number-73",
+   "ar": "ثَلَاثَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh tiga",
+   "audio": "audio/vocabulary/numbers/number-73.mp3",
+   "img": "assets/vocabulary/numbers/number-73.webp",
+   "group": "numbers"
   },
   {
-   "id": "airport",
-   "ar": "مَطَارٌ",
-   "idn": "Bandara",
-   "audio": "audio/vocabulary/places/airport.mp3",
-   "img": "assets/vocabulary/places/airport.webp"
+   "id": "number-74",
+   "ar": "أَرْبَعَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh empat",
+   "audio": "audio/vocabulary/numbers/number-74.mp3",
+   "img": "assets/vocabulary/numbers/number-74.webp",
+   "group": "numbers"
   },
   {
-   "id": "station",
-   "ar": "مَحَطَّةٌ",
-   "idn": "Stasiun",
-   "audio": "audio/vocabulary/places/station.mp3",
-   "img": "assets/vocabulary/places/station.webp"
+   "id": "number-75",
+   "ar": "خَمْسَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh lima",
+   "audio": "audio/vocabulary/numbers/number-75.mp3",
+   "img": "assets/vocabulary/numbers/number-75.webp",
+   "group": "numbers"
   },
   {
-   "id": "restaurant",
-   "ar": "مَطْعَمٌ",
-   "idn": "Restoran",
-   "audio": "audio/vocabulary/places/restaurant.mp3",
-   "img": "assets/vocabulary/places/restaurant.webp"
+   "id": "number-76",
+   "ar": "سِتَّةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh enam",
+   "audio": "audio/vocabulary/numbers/number-76.mp3",
+   "img": "assets/vocabulary/numbers/number-76.webp",
+   "group": "numbers"
   },
   {
-   "id": "hotel",
-   "ar": "فُنْدُقٌ",
-   "idn": "Hotel",
-   "audio": "audio/vocabulary/places/hotel.mp3",
-   "img": "assets/vocabulary/places/hotel.webp"
+   "id": "number-77",
+   "ar": "سَبْعَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh tujuh",
+   "audio": "audio/vocabulary/numbers/number-77.mp3",
+   "img": "assets/vocabulary/numbers/number-77.webp",
+   "group": "numbers"
   },
   {
-   "id": "museum",
-   "ar": "مَتْحَفٌ",
-   "idn": "Museum",
-   "audio": "audio/vocabulary/places/museum.mp3",
-   "img": "assets/vocabulary/places/museum.webp"
+   "id": "number-78",
+   "ar": "ثَمَانِيَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh delapan",
+   "audio": "audio/vocabulary/numbers/number-78.mp3",
+   "img": "assets/vocabulary/numbers/number-78.webp",
+   "group": "numbers"
   },
   {
-   "id": "bus-terminal",
-   "ar": "مَحَطَّةُ الْحَافِلَاتِ",
-   "idn": "Terminal bus",
-   "audio": "audio/vocabulary/places/bus-terminal.mp3",
-   "img": "assets/vocabulary/places/bus-terminal.webp"
+   "id": "number-79",
+   "ar": "تِسْعَةٌ وَسَبْعُونَ",
+   "idn": "Tujuh puluh sembilan",
+   "audio": "audio/vocabulary/numbers/number-79.mp3",
+   "img": "assets/vocabulary/numbers/number-79.webp",
+   "group": "numbers"
   },
   {
-   "id": "post-office",
-   "ar": "مَكْتَبُ الْبَرِيدِ",
-   "idn": "Kantor pos",
-   "audio": "audio/vocabulary/places/post-office.mp3",
-   "img": "assets/vocabulary/places/post-office.webp"
+   "id": "number-80",
+   "ar": "ثَمَانُونَ",
+   "idn": "Delapan puluh",
+   "audio": "audio/vocabulary/numbers/number-80.mp3",
+   "img": "assets/vocabulary/numbers/number-80.webp",
+   "group": "numbers"
   },
   {
-   "id": "police-station",
-   "ar": "مَرْكَزُ الشُّرْطَةِ",
-   "idn": "Kantor polisi",
-   "audio": "audio/vocabulary/places/police-station.mp3",
-   "img": "assets/vocabulary/places/police-station.webp"
+   "id": "number-81",
+   "ar": "وَاحِدٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh satu",
+   "audio": "audio/vocabulary/numbers/number-81.mp3",
+   "img": "assets/vocabulary/numbers/number-81.webp",
+   "group": "numbers"
   },
   {
-   "id": "bank",
-   "ar": "بَنْكٌ",
-   "idn": "Bank",
-   "audio": "audio/vocabulary/places/bank.mp3",
-   "img": "assets/vocabulary/places/bank.webp"
+   "id": "number-82",
+   "ar": "اِثْنَانِ وَثَمَانُونَ",
+   "idn": "Delapan puluh dua",
+   "audio": "audio/vocabulary/numbers/number-82.mp3",
+   "img": "assets/vocabulary/numbers/number-82.webp",
+   "group": "numbers"
   },
   {
-   "id": "zoo",
-   "ar": "حَدِيقَةُ الْحَيَوَانَاتِ",
-   "idn": "Kebun binatang",
-   "audio": "audio/vocabulary/places/zoo.mp3",
-   "img": "assets/vocabulary/places/zoo.webp"
+   "id": "number-83",
+   "ar": "ثَلَاثَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh tiga",
+   "audio": "audio/vocabulary/numbers/number-83.mp3",
+   "img": "assets/vocabulary/numbers/number-83.webp",
+   "group": "numbers"
   },
   {
-   "id": "pool",
-   "ar": "مَسْبَحٌ",
-   "idn": "Kolam renang",
-   "audio": "audio/vocabulary/places/pool.mp3",
-   "img": "assets/vocabulary/places/pool.webp"
+   "id": "number-84",
+   "ar": "أَرْبَعَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh empat",
+   "audio": "audio/vocabulary/numbers/number-84.mp3",
+   "img": "assets/vocabulary/numbers/number-84.webp",
+   "group": "numbers"
   },
   {
-   "id": "stadium",
-   "ar": "مَلْعَبٌ",
-   "idn": "Stadion",
-   "audio": "audio/vocabulary/places/stadium.mp3",
-   "img": "assets/vocabulary/places/stadium.webp"
+   "id": "number-85",
+   "ar": "خَمْسَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh lima",
+   "audio": "audio/vocabulary/numbers/number-85.mp3",
+   "img": "assets/vocabulary/numbers/number-85.webp",
+   "group": "numbers"
   },
   {
-   "id": "pharmacy",
-   "ar": "صَيْدَلِيَّةٌ",
-   "idn": "Apotek",
-   "audio": "audio/vocabulary/places/pharmacy.mp3",
-   "img": "assets/vocabulary/places/pharmacy.webp"
+   "id": "number-86",
+   "ar": "سِتَّةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh enam",
+   "audio": "audio/vocabulary/numbers/number-86.mp3",
+   "img": "assets/vocabulary/numbers/number-86.webp",
+   "group": "numbers"
   },
   {
-   "id": "mall",
-   "ar": "مَرْكَزٌ تِجَارِيٌّ",
-   "idn": "Pusat perbelanjaan",
-   "audio": "audio/vocabulary/places/mall.mp3",
-   "img": "assets/vocabulary/places/mall.webp"
+   "id": "number-87",
+   "ar": "سَبْعَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh tujuh",
+   "audio": "audio/vocabulary/numbers/number-87.mp3",
+   "img": "assets/vocabulary/numbers/number-87.webp",
+   "group": "numbers"
   },
   {
-   "id": "cinema",
-   "ar": "سِينَمَا",
-   "idn": "Bioskop",
-   "audio": "audio/vocabulary/places/cinema.mp3",
-   "img": "assets/vocabulary/places/cinema.webp"
+   "id": "number-88",
+   "ar": "ثَمَانِيَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh delapan",
+   "audio": "audio/vocabulary/numbers/number-88.mp3",
+   "img": "assets/vocabulary/numbers/number-88.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-89",
+   "ar": "تِسْعَةٌ وَثَمَانُونَ",
+   "idn": "Delapan puluh sembilan",
+   "audio": "audio/vocabulary/numbers/number-89.mp3",
+   "img": "assets/vocabulary/numbers/number-89.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-90",
+   "ar": "تِسْعُونَ",
+   "idn": "Sembilan puluh",
+   "audio": "audio/vocabulary/numbers/number-90.mp3",
+   "img": "assets/vocabulary/numbers/number-90.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-91",
+   "ar": "وَاحِدٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh satu",
+   "audio": "audio/vocabulary/numbers/number-91.mp3",
+   "img": "assets/vocabulary/numbers/number-91.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-92",
+   "ar": "اِثْنَانِ وَتِسْعُونَ",
+   "idn": "Sembilan puluh dua",
+   "audio": "audio/vocabulary/numbers/number-92.mp3",
+   "img": "assets/vocabulary/numbers/number-92.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-93",
+   "ar": "ثَلَاثَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh tiga",
+   "audio": "audio/vocabulary/numbers/number-93.mp3",
+   "img": "assets/vocabulary/numbers/number-93.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-94",
+   "ar": "أَرْبَعَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh empat",
+   "audio": "audio/vocabulary/numbers/number-94.mp3",
+   "img": "assets/vocabulary/numbers/number-94.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-95",
+   "ar": "خَمْسَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh lima",
+   "audio": "audio/vocabulary/numbers/number-95.mp3",
+   "img": "assets/vocabulary/numbers/number-95.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-96",
+   "ar": "سِتَّةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh enam",
+   "audio": "audio/vocabulary/numbers/number-96.mp3",
+   "img": "assets/vocabulary/numbers/number-96.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-97",
+   "ar": "سَبْعَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh tujuh",
+   "audio": "audio/vocabulary/numbers/number-97.mp3",
+   "img": "assets/vocabulary/numbers/number-97.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-98",
+   "ar": "ثَمَانِيَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh delapan",
+   "audio": "audio/vocabulary/numbers/number-98.mp3",
+   "img": "assets/vocabulary/numbers/number-98.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-99",
+   "ar": "تِسْعَةٌ وَتِسْعُونَ",
+   "idn": "Sembilan puluh sembilan",
+   "audio": "audio/vocabulary/numbers/number-99.mp3",
+   "img": "assets/vocabulary/numbers/number-99.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-100",
+   "ar": "مِائَةٌ",
+   "idn": "Seratus",
+   "audio": "audio/vocabulary/numbers/number-100.mp3",
+   "img": "assets/vocabulary/numbers/number-100.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-200",
+   "ar": "مِائَتَانِ",
+   "idn": "Dua ratus",
+   "audio": "audio/vocabulary/numbers/number-200.mp3",
+   "img": "assets/vocabulary/numbers/number-200.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-300",
+   "ar": "ثَلَاثُمِائَةٍ",
+   "idn": "Tiga ratus",
+   "audio": "audio/vocabulary/numbers/number-300.mp3",
+   "img": "assets/vocabulary/numbers/number-300.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-400",
+   "ar": "أَرْبَعُمِائَةٍ",
+   "idn": "Empat ratus",
+   "audio": "audio/vocabulary/numbers/number-400.mp3",
+   "img": "assets/vocabulary/numbers/number-400.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-500",
+   "ar": "خَمْسُمِائَةٍ",
+   "idn": "Lima ratus",
+   "audio": "audio/vocabulary/numbers/number-500.mp3",
+   "img": "assets/vocabulary/numbers/number-500.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-600",
+   "ar": "سِتُّمِائَةٍ",
+   "idn": "Enam ratus",
+   "audio": "audio/vocabulary/numbers/number-600.mp3",
+   "img": "assets/vocabulary/numbers/number-600.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-700",
+   "ar": "سَبْعُمِائَةٍ",
+   "idn": "Tujuh ratus",
+   "audio": "audio/vocabulary/numbers/number-700.mp3",
+   "img": "assets/vocabulary/numbers/number-700.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-800",
+   "ar": "ثَمَانُمِائَةٍ",
+   "idn": "Delapan ratus",
+   "audio": "audio/vocabulary/numbers/number-800.mp3",
+   "img": "assets/vocabulary/numbers/number-800.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-900",
+   "ar": "تِسْعُمِائَةٍ",
+   "idn": "Sembilan ratus",
+   "audio": "audio/vocabulary/numbers/number-900.mp3",
+   "img": "assets/vocabulary/numbers/number-900.webp",
+   "group": "numbers"
+  },
+  {
+   "id": "number-1000",
+   "ar": "أَلْفٌ",
+   "idn": "Seribu",
+   "audio": "audio/vocabulary/numbers/number-1000.mp3",
+   "img": "assets/vocabulary/numbers/number-1000.webp",
+   "group": "numbers"
   }
  ]
 };
